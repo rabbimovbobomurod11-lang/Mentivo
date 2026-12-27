@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mentivo</title>
+<title>SAT va IELTS mashqlari</title>
 <style>
 :root{color-scheme:light dark;--bg:#f3f6fb;--card:#fff;--ink:#14213d;--blue:#2447d8;--ok:#c9f2d5;--no:#ffd6d6}
 @media(prefers-color-scheme:dark){:root{--bg:#10172a;--card:#1b2540;--ink:#eef2ff;--blue:#93a8ff;--ok:#1d5a33;--no:#6e2630}}
@@ -24,20 +24,21 @@ button.no{background:var(--no)}
 <h2 id="score" aria-live="polite"></h2>
 </main>
 <script>
-// Savol qo'shish: [savol, [variantlar], to'g'ri javob raqami (0 dan)]
+// [savol, variantlar, to'g'ri javob (0 dan), tushuntirish]
 const questions = [
-  ["SAT Math: If 2x + 6 = 14, what is x?", ["3", "4", "10"], 1],
-  ["SAT Math: What is 20% of 150?", ["30", "20", "75"], 0],
-  ["SAT Writing: The list of items ___ on the desk.", ["are", "were", "is"], 2],
-  ["IELTS Vocabulary: “Significant” means…", ["tiny", "important", "ancient"], 1],
-  ["IELTS Grammar: She has lived here ___ 2020.", ["since", "for", "from"], 0]
+  ["SAT Math: If 2x + 6 = 14, what is x?", ["3", "4", "10"], 1, "2x = 8, demak x = 4."],
+  ["SAT Math: What is 20% of 150?", ["30", "20", "75"], 0, "150 × 0.2 = 30."],
+  ["SAT Writing: The list of items ___ on the desk.", ["are", "were", "is"], 2, "Ega “list” birlikda, shuning uchun “is”."],
+  ["IELTS Vocabulary: “Significant” means…", ["tiny", "important", "ancient"], 1, "Significant = muhim."],
+  ["IELTS Grammar: She has lived here ___ 2020.", ["since", "for", "from"], 0, "Boshlanish vaqti bilan “since” ishlatiladi."]
 ];
 let right = 0;
 const score = document.getElementById("score");
 const show = () => score.textContent = "Natija: " + right + " / " + questions.length;
-questions.forEach(([text, options, answer]) => {
+questions.forEach(([text, options, answer, why]) => {
   const box = document.createElement("section");
   box.textContent = text;
+  const note = document.createElement("p");
   options.forEach((option, i) => {
     const b = document.createElement("button");
     b.textContent = option;
@@ -47,10 +48,12 @@ questions.forEach(([text, options, answer]) => {
       if (i === answer) right++;
       else b.className = "no";
       box.querySelectorAll("button")[answer].className = "ok";
+      note.textContent = "💡 " + why;
       show();
     };
     box.append(b);
   });
+  box.append(note);
   document.getElementById("quiz").append(box);
 });
 show();
