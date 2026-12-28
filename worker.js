@@ -93,7 +93,7 @@ export default {
           chat_template_kwargs: { enable_thinking: false }
         });
         const raw = result?.choices?.[0]?.message?.content || result?.response || "";
-        const parsed = JSON.parse(String(raw).replace(/^[\\s\\S]*?\\{/, "{").replace(/\\}[^}]*$/, "}"));
+        const parsed = JSON.parse(String(raw).replace(/^[\s\S]*?\{/, "{").replace(/\}[^}]*$/, "}"));
         if (!Array.isArray(parsed.questions) || parsed.questions.length !== 10 || parsed.questions.some(q => !q.question || !Array.isArray(q.options) || q.options.length !== 4 || !Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3)) throw new Error("Invalid quiz format");
         return json({ questions: parsed.questions }, 200, corsOrigin);
       } catch {
@@ -103,14 +103,14 @@ export default {
 
     if (body.action === "podcast_transcript") {
       const url = typeof body.url === "string" ? body.url : "";
-      if (!/^https:\\/\\/(www\\.)?(bbc\\.co\\.uk|learningenglish\\.voanews\\.com)\\//i.test(url)) {
+      if (!/^https:\/\/(www\.)?(bbc\.co\.uk|learningenglish\.voanews\.com)\//i.test(url)) {
         return json({ error: "Transcript source is not on an approved publisher domain." }, 400, corsOrigin);
       }
       try {
         const r = await fetch(url, { headers: { "User-Agent": "MentivoLearning/1.0" } });
         if (!r.ok) throw new Error("Publisher page unavailable");
         const page = await r.text();
-        const clean = page.replace(/<script[\\s\\S]*?<\\/script>/gi," ").replace(/<style[\\s\\S]*?<\\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/\\s+/g," ").trim();
+        const clean = page.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g," ").trim();
         const transcript = clean.length > 500 ? clean.slice(0, 16000) : "";
         return json({ transcript, available: !!transcript }, 200, corsOrigin);
       } catch {
@@ -124,7 +124,7 @@ export default {
       if (!text) return json({ error: "Please select a word or sentence to translate." }, 400, corsOrigin);
       if (text.length > 1800) return json({ error: "Translation text is too long." }, 413, corsOrigin);
       // MyMemory documents a 500-byte query limit. Use it for short phrases; contextual AI handles single words and longer selections.
-      const canUseDictionaryMemory = text.split(/\\s+/).length > 1 && new TextEncoder().encode(text).length <= 450;
+      const canUseDictionaryMemory = text.split(/\s+/).length > 1 && new TextEncoder().encode(text).length <= 450;
       try {
         if (!canUseDictionaryMemory) throw new Error("Use contextual AI translation.");
         const params = new URLSearchParams({ q: text, langpair: "en|uz" });
