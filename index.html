@@ -747,7 +747,7 @@ wcSetFilter("all");
  const form=document.getElementById("tutorForm");if(!form)return;
  const input=document.getElementById("tutorInput"),messages=document.getElementById("tutorMessages");
  const subjectTitle=document.getElementById("tutorCurrentSubject"),clear=document.getElementById("tutorClear");
- const endpoint=window.MENTIVO_AI_ENDPOINT||""; // Set this to your deployed secure Worker URL. Never put API secrets in this file.
+ const endpoint=window.MENTIVO_AI_ENDPOINT||"https://rapid-recipe-e9bf.rabbimovbobomurod11.workers.dev"; // Set this to your deployed secure Worker URL. Never put API secrets in this file.
  const connectionNotice=document.getElementById("tutorConnectionNotice");
  if(connectionNotice)connectionNotice.hidden=!!endpoint;
  let subject="IELTS Writing";
