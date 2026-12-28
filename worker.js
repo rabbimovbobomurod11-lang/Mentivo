@@ -62,7 +62,9 @@ export default {
         { url: "https://learningenglish.voanews.com/podcast/?zoneId=959", show: "VOA Learning English: Science", level: "B2", topic: "Science" },
         { url: "https://podcasts.files.bbci.co.uk/p02pc9tn.rss", show: "BBC 6 Minute English", level: "B2", topic: "Society" },
         { url: "https://podcasts.files.bbci.co.uk/p05hw4bq.rss", show: "BBC Learning English from the News", level: "B2", topic: "News" },
-        { url: "https://feeds.acast.com/public/shows/62b0ada25c7ea10012f541cb", show: "Luke's English Podcast", level: "C1", topic: "Culture" }
+        { url: "https://feeds.buzzsprout.com/1107956.rss", show: "Real Exam English", level: "C1", topic: "Exam & Society" },
+        { url: "https://feed.podbean.com/ellloadvanced/feed.xml", show: "ELLLO Advanced English", level: "C1", topic: "Advanced Conversations" },
+        { url: "https://feeds.npr.org/510298/podcast.xml", show: "NPR TED Radio Hour", level: "C2", topic: "Science & Ideas" }
       ];
       const results = await Promise.all(feeds.map(async feed => {
         try {
@@ -74,11 +76,11 @@ export default {
             const get = (tag) => (item.match(new RegExp("<" + tag + "[^>]*>([\\s\\S]*?)<\\/" + tag + ">", "i")) || [, ""])[1].replace(/<!\[CDATA\[|\]\]>/g,"").replace(/<[^>]+>/g," ").trim();
             const audio = (item.match(/<enclosure[^>]+url=["']([^"']+)["']/i) || item.match(/<media:content[^>]+url=["']([^"']+)["']/i) || [, ""])[1];
             const link = get("link") || (item.match(/<guid[^>]*>(https?:[^<]+)<\/guid>/i)||[, ""])[1];
-            return { id: feed.show + "-" + i + "-" + get("guid").slice(-20), title: get("title"), description: get("description").slice(0,420), audio, link, show: feed.show, level: feed.level, topic: feed.topic, levelNote: "Estimated by Mentivo; not an official CEFR rating." };
-          }).filter(x => x.title && x.audio);
+            return { id: feed.show + "-" + i + "-" + get("guid").slice(-20), title: get("title"), description: get("description").slice(0,420), audio, link, show: feed.show, level: feed.level, topic: feed.topic, levelNote: feed.level === "C2" ? "Advanced authentic listening; estimated C1-C2, not an official CEFR rating." : "Estimated by Mentivo; not an official CEFR rating." };
+          }).filter(x => x.title && x.audio).slice(0, 100);
         } catch { return []; }
       }));
-      const episodes = results.flat().slice(0, 600);
+      const episodes = results.flat().slice(0, 700);
       return json({ episodes, count: episodes.length, sources: feeds.length }, 200, corsOrigin);
     }
 
