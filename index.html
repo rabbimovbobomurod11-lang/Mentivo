@@ -747,7 +747,7 @@ wcSetFilter("all");
  const form=document.getElementById("tutorForm");if(!form)return;
  const input=document.getElementById("tutorInput"),messages=document.getElementById("tutorMessages");
  const subjectTitle=document.getElementById("tutorCurrentSubject"),clear=document.getElementById("tutorClear");
- const endpoint=""; // Example: "https://your-secure-worker.example.com/api/chat" — never put an API secret here.
+ const endpoint=window.MENTIVO_AI_ENDPOINT||""; // Set this to your deployed secure Worker URL. Never put API secrets in this file.
  let subject="IELTS Writing";
  function addBubble(text,role){
   const wrap=document.createElement("div");wrap.className="mai-bubble "+(role==="user"?"user":"assistant");
