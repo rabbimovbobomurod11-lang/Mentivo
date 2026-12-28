@@ -84,9 +84,18 @@ main{margin:0;padding:14px 13px calc(92px + env(safe-area-inset-bottom))}.top{ga
 .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quick-card{grid-template-columns:36px 1fr;column-gap:9px;padding:11px;border-radius:14px}.quick-icon{width:35px;height:35px;font-size:1rem}.quick-card>b{font-size:.75rem}.quick-card small{font-size:.66rem}.quick-card>span:last-child{display:none}
 .dash-lower{grid-template-columns:1fr;gap:10px;margin-top:15px}.dash-progress{grid-column:auto}.dash-lower section{padding:16px}.dash-bottom-cta{align-items:flex-start;flex-direction:column;padding:18px;border-radius:17px}.dash-bottom-cta .btn{width:100%}
 }
+
+/* Lightweight New Year snowfall */
+#mentivoSnow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999;contain:strict}
+#mentivoSnow .snowflake{position:absolute;top:-14px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 0 5px rgba(150,190,255,.35);opacity:var(--opacity);animation:mentivoSnowFall var(--duration) linear var(--delay) infinite;will-change:transform}
+@keyframes mentivoSnowFall{0%{transform:translate3d(0,-15px,0)}50%{transform:translate3d(var(--drift),52vh,0)}100%{transform:translate3d(calc(var(--drift)*-.45),105vh,0)}}
+@media(max-width:680px){#mentivoSnow .snowflake{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){#mentivoSnow{display:none}}
+
 </style>
 </head>
 <body>
+<div id="mentivoSnow" aria-hidden="true"></div>
 <nav id="side"><div class="brand"><img src="mentivo-logo.png" style="width:40px;height:40px;vertical-align:middle" alt="Mentivo belgisi"><span>Mentivo</span></div><button data-go="home">🏠 Home</button><button data-go="ielts">🎧 IELTS</button><button data-go="sat">🧮 SAT</button><div class="nav-caption">PREPARATION</div><button data-go="tutor">🤖 AI Tutor ✨</button><hr style="border-color:#2a2d5c"><button data-go="results">📊 Results</button><button data-go="profile">⚙️ Settings</button><button data-go="profile">👤 Profile</button><div class="aim"><img alt="" src="data:image/jpeg;base64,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"><b>🏆 Aim Higher!</b><p>Your next goal:<br>Band 8.0</p><button class="btn" data-go="listening">Let’s do it! →</button></div></nav>
 <nav id="mobileNav" aria-label="Asosiy navigatsiya">
 <button data-go="home" class="mobile-nav-item"><span>⌂</span><small>Home</small></button>
@@ -404,6 +413,27 @@ el("check").addEventListener("click", () => {
 });
 
 open_("home");
+
+/* Decorative snowfall: lightweight and never blocks interaction */
+(() => {
+  const layer = document.getElementById("mentivoSnow");
+  if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const count = window.matchMedia("(max-width: 680px)").matches ? 13 : 24;
+  const fragment = document.createDocumentFragment();
+  for (let i = 0; i < count; i++) {
+    const flake = document.createElement("i");
+    flake.className = "snowflake";
+    flake.style.setProperty("--x", (Math.random() * 100) + "vw");
+    flake.style.setProperty("--size", (2 + Math.random() * 3) + "px");
+    flake.style.setProperty("--opacity", (0.35 + Math.random() * 0.5).toFixed(2));
+    flake.style.setProperty("--duration", (9 + Math.random() * 11) + "s");
+    flake.style.setProperty("--delay", (-Math.random() * 18) + "s");
+    flake.style.setProperty("--drift", (-22 + Math.random() * 44) + "px");
+    fragment.appendChild(flake);
+  }
+  layer.appendChild(fragment);
+})();
+
 </script>
 <script src="timer.js"></script>
 </body>
