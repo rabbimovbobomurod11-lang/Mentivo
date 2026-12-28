@@ -520,6 +520,30 @@ document.querySelectorAll(".wc-tab[data-wfilter]").forEach(button=>{
 wcUpdateProgress();
 wcSetFilter("all");
 
+/* Robust delegated Writing filters: capture taps even if other page handlers interfere. */
+document.addEventListener("click", function(event){
+  const button = event.target && event.target.closest ? event.target.closest(".wc-tab[data-wfilter]") : null;
+  if(!button) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  const filter = button.getAttribute("data-wfilter");
+  const allowed = ["all","task1","task2","skills"];
+  if(!allowed.includes(filter)) return;
+  wcSetFilter(filter);
+}, true);
+
+/* Keep the filter controls above nearby layout layers on touch and desktop. */
+const wcTabBar = document.querySelector(".wc-tabs");
+if(wcTabBar){
+  wcTabBar.style.position = "relative";
+  wcTabBar.style.zIndex = "5";
+  wcTabBar.style.pointerEvents = "auto";
+  wcTabBar.querySelectorAll(".wc-tab").forEach(button => {
+    button.style.pointerEvents = "auto";
+    button.style.touchAction = "manipulation";
+  });
+}
+
 </script>
 <script>
 /* Independent New Year snowfall layer */
