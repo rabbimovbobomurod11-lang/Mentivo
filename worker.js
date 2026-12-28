@@ -55,6 +55,47 @@ export default {
     try { body = await request.json(); }
     catch { return json({ error: "Invalid JSON request." }, 400, corsOrigin); }
 
+    if (body.action === "translate") {
+      const text = typeof body.text === "string" ? body.text.trim() : "";
+      const context = typeof body.context === "string" ? body.context.slice(0, 1800) : "";
+      if (!text) return json({ error: "Please select a word or sentence to translate." }, 400, corsOrigin);
+      if (text.length > 1800) return json({ error: "Translation text is too long." }, 413, corsOrigin);
+      try {
+        const params = new URLSearchParams({ q: text, langpair: "en|uz" });
+        const translationResponse = await fetch("https://api.mymemory.translated.net/get?" + params.toString(), {
+          headers: { "Accept": "application/json", "User-Agent": "MentivoReading/1.0 (educational project)" }
+        });
+        if (translationResponse.ok) {
+          const translationData = await translationResponse.json();
+          const translated = translationData?.responseData?.translatedText;
+          const score = Number(translationData?.responseData?.match || 0);
+          if (typeof translated === "string" && translated.trim() && !/NO QUERY|MYMEMORY WARNING/i.test(translated)) {
+            return json({ translation: translated.trim(), provider: "mymemory", match: score }, 200, corsOrigin);
+          }
+        }
+      } catch (translationError) {
+        console.warn("Dedicated translation service unavailable; using AI fallback.");
+      }
+      if (!env.AI || typeof env.AI.run !== "function") {
+        return json({ error: "The translation service is temporarily unavailable. Please try again later." }, 503, corsOrigin);
+      }
+      try {
+        const result = await env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
+          messages: [
+            { role: "system", content: "You are a professional English-to-Uzbek translator. Translate the user's English text into natural, accurate Uzbek. Preserve meaning, tone and names. If a single word has multiple meanings, use the supplied context and briefly mention the most likely meaning. Return only the Uzbek translation, with a short parenthetical clarification only when essential." },
+            { role: "user", content: "Context: " + context + "\\n\\nTranslate into Uzbek: " + text }
+          ],
+          max_tokens: 700,
+          chat_template_kwargs: { enable_thinking: false }
+        });
+        const translated = result?.choices?.[0]?.message?.content || result?.response || result?.result?.response || "";
+        if (typeof translated !== "string" || !translated.trim()) throw new Error("Empty translation");
+        return json({ translation: translated.trim(), provider: "mentivo-ai" }, 200, corsOrigin);
+      } catch (error) {
+        return json({ error: "Translation is temporarily unavailable. Please try again." }, 502, corsOrigin);
+      }
+    }
+
     const message = typeof body.message === "string" ? body.message.trim() : "";
     const subject = typeof body.subject === "string" ? body.subject.slice(0, 80) : "General study";
     if (!message) return json({ error: "Please enter a message." }, 400, corsOrigin);
