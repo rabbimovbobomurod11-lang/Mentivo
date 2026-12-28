@@ -62,18 +62,18 @@ export default {
         { url: "https://learningenglish.voanews.com/podcast/?zoneId=959", show: "VOA Learning English: Science", level: "B2", topic: "Science" },
         { url: "https://podcasts.files.bbci.co.uk/p02pc9tn.rss", show: "BBC 6 Minute English", level: "B2", topic: "Society" },
         { url: "https://podcasts.files.bbci.co.uk/p05hw4bq.rss", show: "BBC Learning English from the News", level: "B2", topic: "News" },
-        { url: "https://feeds.acast.com/public/shows/62b0ada25c7ea10012f541cb", show: "Luke's English Podcast", level: "C1", topic: "Culture" },
+        { url: "https://feeds.acast.com/public/shows/62b0ada25c7ea10012f541cb", show: "Luke's English Podcast", level: "C1", topic: "Culture" }
       ];
       const results = await Promise.all(feeds.map(async feed => {
         try {
           const r = await fetch(feed.url, { headers: { "User-Agent": "MentivoLearning/1.0" } });
           if (!r.ok) return [];
           const xml = await r.text();
-          return [...xml.matchAll(/<item[\\s\\S]*?<\\/item>/gi)].map((m, i) => {
+          return [...xml.matchAll(/<item[\s\S]*?<\/item>/gi)].map((m, i) => {
             const item = m[0];
-            const get = (tag) => (item.match(new RegExp("<" + tag + "[^>]*>([\\\\s\\\\S]*?)<\\\\/" + tag + ">", "i")) || [, ""])[1].replace(/<!\\[CDATA\\[|\\]\\]>/g,"").replace(/<[^>]+>/g," ").trim();
+            const get = (tag) => (item.match(new RegExp("<" + tag + "[^>]*>([\\s\\S]*?)<\\/" + tag + ">", "i")) || [, ""])[1].replace(/<!\[CDATA\[|\]\]>/g,"").replace(/<[^>]+>/g," ").trim();
             const audio = (item.match(/<enclosure[^>]+url=["']([^"']+)["']/i) || item.match(/<media:content[^>]+url=["']([^"']+)["']/i) || [, ""])[1];
-            const link = get("link") || (item.match(/<guid[^>]*>(https?:[^<]+)<\\/guid>/i)||[, ""])[1];
+            const link = get("link") || (item.match(/<guid[^>]*>(https?:[^<]+)<\/guid>/i)||[, ""])[1];
             return { id: feed.show + "-" + i + "-" + get("guid").slice(-20), title: get("title"), description: get("description").slice(0,420), audio, link, show: feed.show, level: feed.level, topic: feed.topic, levelNote: "Estimated by Mentivo; not an official CEFR rating." };
           }).filter(x => x.title && x.audio);
         } catch { return []; }
