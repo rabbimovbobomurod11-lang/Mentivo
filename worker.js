@@ -56,27 +56,31 @@ export default {
     catch { return json({ error: "Invalid JSON request." }, 400, corsOrigin); }
 
     if (body.action === "podcast_feed") {
+      // CEFR labels are Mentivo estimates, not official publisher classifications.
       const feeds = [
-        { url: "https://podcasts.files.bbci.co.uk/p02pc9tn.rss", show: "BBC 6 Minute English", level: "B2", topic: "Society" },
         { url: "https://learningenglish.voanews.com/podcast/?count=100&zoneId=1689", show: "VOA Learning English", level: "B1", topic: "Education" },
-        { url: "https://learningenglish.voanews.com/podcast/?zoneId=959", show: "VOA Learning English", level: "B2", topic: "Science" }
+        { url: "https://learningenglish.voanews.com/podcast/?zoneId=959", show: "VOA Learning English: Science", level: "B2", topic: "Science" },
+        { url: "https://podcasts.files.bbci.co.uk/p02pc9tn.rss", show: "BBC 6 Minute English", level: "B2", topic: "Society" },
+        { url: "https://podcasts.files.bbci.co.uk/p05hw4bq.rss", show: "BBC Learning English from the News", level: "B2", topic: "News" },
+        { url: "https://feeds.acast.com/public/shows/62b0ada25c7ea10012f541cb", show: "Luke's English Podcast", level: "C1", topic: "Culture" },
+        { url: "https://feeds.acast.com/public/shows/6ae4779753fe55e775c1ac6c", show: "Intelligence Squared", level: "C2", topic: "Ideas & Debate" }
       ];
       const results = await Promise.all(feeds.map(async feed => {
         try {
           const r = await fetch(feed.url, { headers: { "User-Agent": "MentivoLearning/1.0" } });
           if (!r.ok) return [];
           const xml = await r.text();
-          return [...xml.matchAll(/<item[\s\S]*?<\/item>/gi)].map((m, i) => {
+          return [...xml.matchAll(/<item[\\s\\S]*?<\\/item>/gi)].map((m, i) => {
             const item = m[0];
-            const get = (tag) => (item.match(new RegExp("<" + tag + "[^>]*>([\\s\\S]*?)<\\/" + tag + ">", "i")) || [,""])[1].replace(/<!\[CDATA\[|\]\]>/g,"").replace(/<[^>]+>/g," ").trim();
-            const audio = (item.match(/<enclosure[^>]+url=["']([^"']+)["']/i) || item.match(/<media:content[^>]+url=["']([^"']+)["']/i) || [,""])[1];
-            const link = get("link") || (item.match(/<guid[^>]*>(https?:[^<]+)<\/guid>/i)||[,""])[1];
-            return { id: feed.show + "-" + i + "-" + get("guid").slice(-20), title: get("title"), description: get("description").slice(0,420), audio, link, show: feed.show, level: feed.level, topic: feed.topic };
+            const get = (tag) => (item.match(new RegExp("<" + tag + "[^>]*>([\\\\s\\\\S]*?)<\\\\/" + tag + ">", "i")) || [, ""])[1].replace(/<!\\[CDATA\\[|\\]\\]>/g,"").replace(/<[^>]+>/g," ").trim();
+            const audio = (item.match(/<enclosure[^>]+url=["']([^"']+)["']/i) || item.match(/<media:content[^>]+url=["']([^"']+)["']/i) || [, ""])[1];
+            const link = get("link") || (item.match(/<guid[^>]*>(https?:[^<]+)<\\/guid>/i)||[, ""])[1];
+            return { id: feed.show + "-" + i + "-" + get("guid").slice(-20), title: get("title"), description: get("description").slice(0,420), audio, link, show: feed.show, level: feed.level, topic: feed.topic, levelNote: "Estimated by Mentivo; not an official CEFR rating." };
           }).filter(x => x.title && x.audio);
         } catch { return []; }
       }));
-      const episodes = results.flat().slice(0, 250);
-      return json({ episodes, count: episodes.length }, 200, corsOrigin);
+      const episodes = results.flat().slice(0, 600);
+      return json({ episodes, count: episodes.length, sources: feeds.length }, 200, corsOrigin);
     }
 
     if (body.action === "podcast_quiz") {
