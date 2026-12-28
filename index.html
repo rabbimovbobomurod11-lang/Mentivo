@@ -913,15 +913,27 @@ wcSetFilter("all");
   const paragraph=word.closest("p")?.innerText||activeArticle?.title||"";
   selectedText=word.dataset.mrWord;$("mrTranslateSelection").disabled=false;translate(selectedText,paragraph);
  });
- content.addEventListener("mouseup",()=>{
+ function captureReadingSelection(){
   const sel=window.getSelection();const text=sel?.toString().trim();
-  if(text&&content.contains(sel.anchorNode)){selectedText=text.slice(0,1800);$("mrTranslateSelection").disabled=false;$("mrTranslateSelection").textContent="Translate selection ("+selectedText.length+") ↗";}
+  if(text&&sel.anchorNode&&content.contains(sel.anchorNode)){
+   selectedText=text.slice(0,1800);
+   const button=$("mrTranslateSelection");button.disabled=false;
+   button.textContent="Translate selection ("+selectedText.length+") ↗";
+  }
+ }
+ content.addEventListener("mouseup",captureReadingSelection);
+ content.addEventListener("keyup",captureReadingSelection);
+ content.addEventListener("touchend",()=>setTimeout(captureReadingSelection,80),{passive:true});
+ $("mrTranslateSelection").addEventListener("click",()=>{
+  const sel=window.getSelection();const current=sel?.toString().trim();
+  if(current&&sel.anchorNode&&content.contains(sel.anchorNode))selectedText=current.slice(0,1800);
+  if(!selectedText){
+   $("mrTranslation").innerHTML='<div class="mr-translation-label">INSTANT TRANSLATOR <span>EN → UZ</span></div><div class="mr-translation-empty">Avval maqoladan so‘z yoki gapni belgilang.</div>';
+   return;
+  }
+  const button=$("mrTranslateSelection");button.disabled=true;button.textContent="Translating…";
+  translate(selectedText,activeArticle?.title||"").finally(()=>{button.disabled=false;button.textContent="Translate selected text ↗";});
  });
- content.addEventListener("keyup",()=>{
-  const sel=window.getSelection();const text=sel?.toString().trim();
-  if(text&&content.contains(sel.anchorNode)){selectedText=text.slice(0,1800);$("mrTranslateSelection").disabled=false;$("mrTranslateSelection").textContent="Translate selection ("+selectedText.length+") ↗";}
- });
- $("mrTranslateSelection").addEventListener("click",()=>{if(selectedText)translate(selectedText,activeArticle?.title||"");});
  $("mrSave").addEventListener("click",()=>{if(!activeArticle)return;const key="mrSaved:"+activeArticle.title;const saved=localStorage.getItem(key);if(saved)localStorage.removeItem(key);else localStorage.setItem(key,"1");$("mrSave").textContent=saved?"☆ Save":"★ Saved";});
  $("mrFontDown").addEventListener("click",()=>{fontSize=Math.max(.88,fontSize-.05);content.querySelectorAll(".mr-article-body p").forEach(p=>p.style.fontSize=fontSize+"rem");});
  $("mrFontUp").addEventListener("click",()=>{fontSize=Math.min(1.35,fontSize+.05);content.querySelectorAll(".mr-article-body p").forEach(p=>p.style.fontSize=fontSize+"rem");});
