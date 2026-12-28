@@ -63,7 +63,6 @@ export default {
         { url: "https://podcasts.files.bbci.co.uk/p02pc9tn.rss", show: "BBC 6 Minute English", level: "B2", topic: "Society" },
         { url: "https://podcasts.files.bbci.co.uk/p05hw4bq.rss", show: "BBC Learning English from the News", level: "B2", topic: "News" },
         { url: "https://feeds.acast.com/public/shows/62b0ada25c7ea10012f541cb", show: "Luke's English Podcast", level: "C1", topic: "Culture" },
-        { url: "https://feeds.acast.com/public/shows/6ae4779753fe55e775c1ac6c", show: "Intelligence Squared", level: "C2", topic: "Ideas & Debate" }
       ];
       const results = await Promise.all(feeds.map(async feed => {
         try {
