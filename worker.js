@@ -60,7 +60,10 @@ export default {
       const context = typeof body.context === "string" ? body.context.slice(0, 1800) : "";
       if (!text) return json({ error: "Please select a word or sentence to translate." }, 400, corsOrigin);
       if (text.length > 1800) return json({ error: "Translation text is too long." }, 413, corsOrigin);
+      // MyMemory documents a 500-byte query limit. Use it for short phrases; contextual AI handles single words and longer selections.
+      const canUseDictionaryMemory = text.split(/\\s+/).length > 1 && new TextEncoder().encode(text).length <= 450;
       try {
+        if (!canUseDictionaryMemory) throw new Error("Use contextual AI translation.");
         const params = new URLSearchParams({ q: text, langpair: "en|uz" });
         const translationResponse = await fetch("https://api.mymemory.translated.net/get?" + params.toString(), {
           headers: { "Accept": "application/json", "User-Agent": "MentivoReading/1.0 (educational project)" }
