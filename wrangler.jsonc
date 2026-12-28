@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rapid-recipe-e9bf",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-28",
+  "ai": {
+    "binding": "AI"
+  }
+}
