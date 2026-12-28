@@ -748,6 +748,8 @@ wcSetFilter("all");
  const input=document.getElementById("tutorInput"),messages=document.getElementById("tutorMessages");
  const subjectTitle=document.getElementById("tutorCurrentSubject"),clear=document.getElementById("tutorClear");
  const endpoint=window.MENTIVO_AI_ENDPOINT||""; // Set this to your deployed secure Worker URL. Never put API secrets in this file.
+ const connectionNotice=document.getElementById("tutorConnectionNotice");
+ if(connectionNotice)connectionNotice.hidden=!!endpoint;
  let subject="IELTS Writing";
  function addBubble(text,role){
   const wrap=document.createElement("div");wrap.className="mai-bubble "+(role==="user"?"user":"assistant");
