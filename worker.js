@@ -74,13 +74,17 @@ export default {
           return [...xml.matchAll(/<item[\s\S]*?<\/item>/gi)].map((m, i) => {
             const item = m[0];
             const get = (tag) => (item.match(new RegExp("<" + tag + "[^>]*>([\\s\\S]*?)<\\/" + tag + ">", "i")) || [, ""])[1].replace(/<!\[CDATA\[|\]\]>/g,"").replace(/<[^>]+>/g," ").trim();
-            const enclosureTags = [...item.matchAll(/<(?:enclosure|media:content)\\b[^>]*>/gi)].map(m => m[0]);
+            const enclosureTags = [...item.matchAll(/<(?:enclosure|media:content)\b[^>]*>/gi)].map(m => m[0]);
             const readAttr = (tag, name) => (tag.match(new RegExp(name + `=["']([^"']+)["']`, "i")) || [, ""])[1];
-            const audioCandidates = enclosureTags.map(tag => ({ url: readAttr(tag, "url"), type: readAttr(tag, "type") }))
-              .filter(x => /^https?:\\/\\//i.test(x.url) && (!x.type || /^audio\\//i.test(x.type)));
-            const linkedEnclosure = (item.match(/<link\\b(?=[^>]*rel=["']enclosure["'])[^>]*>/i) || [, ""])[0];
-            if (linkedEnclosure) audioCandidates.push({ url: readAttr(linkedEnclosure, "href"), type: readAttr(linkedEnclosure, "type") });
-            const audio = (audioCandidates.find(x => /^audio\\//i.test(x.type)) || audioCandidates[0] || {}).url || "";
+            const audioCandidates = enclosureTags
+              .map(tag => ({ url: readAttr(tag, "url"), type: readAttr(tag, "type") }))
+              .filter(x => x.url && /^https?:/i.test(x.url) && (!x.type || x.type.toLowerCase().startsWith("audio/")));
+            const linkedEnclosure = (item.match(/<link\b(?=[^>]*rel=["']enclosure["'])[^>]*>/i) || [, ""])[0];
+            if (linkedEnclosure) {
+              const candidate = { url: readAttr(linkedEnclosure, "href"), type: readAttr(linkedEnclosure, "type") };
+              if (candidate.url && /^https?:/i.test(candidate.url)) audioCandidates.push(candidate);
+            }
+            const audio = (audioCandidates.find(x => x.type && x.type.toLowerCase().startsWith("audio/")) || audioCandidates[0] || {}).url || "";
             const decodedAudio = audio.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
             const link = get("link") || (item.match(/<guid[^>]*>(https?:[^<]+)<\/guid>/i)||[, ""])[1];
             return { id: feed.show + "-" + i + "-" + get("guid").slice(-20), title: get("title"), description: get("description").slice(0,420), audio: decodedAudio, link, show: feed.show, level: feed.level, topic: feed.topic, levelNote: feed.level === "C2" ? "Advanced authentic listening; estimated C1-C2, not an official CEFR rating." : "Estimated by Mentivo; not an official CEFR rating." };
