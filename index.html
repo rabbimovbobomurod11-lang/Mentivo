@@ -627,5 +627,54 @@ wcSetFilter("all");
 })();
 </script>
 <script src="timer.js"></script>
+
+<!-- In-site resource viewer: videos, PDFs and embeddable study pages -->
+<div id="wcResourceViewer" class="wc-viewer" hidden aria-hidden="true">
+ <div class="wc-viewer-backdrop" data-viewer-close></div>
+ <section class="wc-viewer-dialog" role="dialog" aria-modal="true" aria-labelledby="wcViewerTitle">
+  <header class="wc-viewer-header"><div><span class="eyebrow">MENTIVO RESOURCE ROOM</span><h3 id="wcViewerTitle">Study resource</h3></div><button type="button" class="wc-viewer-close" data-viewer-close aria-label="Close resource">✕</button></header>
+  <div class="wc-viewer-frame-wrap"><iframe id="wcViewerFrame" title="Mentivo learning resource" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <footer class="wc-viewer-footer"><span id="wcViewerNote">Material shu oynada ko‘rsatilmoqda.</span><a id="wcViewerFallback" href="#" target="_blank" rel="noopener noreferrer">Agar ochilmasa, yangi oynada ko‘rish ↗</a></footer>
+ </section>
+</div>
+<style>
+.wc-viewer[hidden]{display:none!important}.wc-viewer{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;padding:clamp(8px,2vw,24px)}.wc-viewer-backdrop{position:absolute;inset:0;background:rgba(13,12,32,.78);backdrop-filter:blur(7px)}.wc-viewer-dialog{position:relative;display:flex;flex-direction:column;width:min(1100px,100%);height:min(850px,94vh);min-height:300px;overflow:hidden;border:1px solid #e6e1f4;border-radius:20px;background:#fff;box-shadow:0 25px 90px #0005}.wc-viewer-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;border-bottom:1px solid #eeeaf5}.wc-viewer-header h3{margin:3px 0 0;font-size:1.05rem;color:#292447}.wc-viewer-close{width:40px;height:40px;border:0;border-radius:12px;background:#f1eff8;color:#3d365d;font-size:1.1rem;cursor:pointer}.wc-viewer-frame-wrap{flex:1;min-height:0;background:#f7f6fb}.wc-viewer-frame-wrap iframe{display:block;width:100%;height:100%;border:0;background:#fff}.wc-viewer-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-top:1px solid #eeeaf5;font-size:.78rem;color:#77738c}.wc-viewer-footer a{color:#5b48d5;font-weight:750;text-decoration:none}.wc-resource-grid a,.wc-free-grid a{cursor:pointer}@media(max-width:600px){.wc-viewer{padding:0}.wc-viewer-dialog{height:100dvh;width:100%;border-radius:0}.wc-viewer-header{padding:12px}.wc-viewer-footer{align-items:flex-start;flex-direction:column}}
+</style>
+<script>
+(function(){
+ const viewer=document.getElementById("wcResourceViewer");
+ if(!viewer)return;
+ const frame=document.getElementById("wcViewerFrame");
+ const title=document.getElementById("wcViewerTitle");
+ const fallback=document.getElementById("wcViewerFallback");
+ const note=document.getElementById("wcViewerNote");
+ let lastFocus=null;
+ function embedUrl(raw){
+  try{
+   const u=new URL(raw,location.href);
+   if(u.hostname==="www.youtube.com"||u.hostname==="youtube.com"){
+    if(u.pathname==="/watch"&&u.searchParams.get("v"))return "https://www.youtube-nocookie.com/embed/"+u.searchParams.get("v")+"?rel=0";
+    if(u.pathname.startsWith("/embed/"))return "https://www.youtube-nocookie.com"+u.pathname+u.search;
+   }
+   if(u.hostname==="youtu.be")return "https://www.youtube-nocookie.com/embed/"+u.pathname.slice(1)+"?rel=0";
+   return u.href;
+  }catch(e){return raw;}
+ }
+ function openResource(url,label){
+  const src=embedUrl(url);lastFocus=document.activeElement;title.textContent=label||"Study resource";frame.src=src;fallback.href=url;note.textContent=src.includes("youtube-nocookie.com/embed/")?"YouTube video shu oynada ijro etiladi.":"Agar manba iframe ichida ochilmasa, pastdagi havola orqali ko‘rishingiz mumkin.";
+  viewer.hidden=false;viewer.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+  const close=viewer.querySelector(".wc-viewer-close");if(close)close.focus();
+ }
+ function closeViewer(){viewer.hidden=true;viewer.setAttribute("aria-hidden","true");frame.src="about:blank";document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+ document.addEventListener("click",function(event){
+  const close=event.target.closest("[data-viewer-close]");if(close&&viewer.contains(close)){event.preventDefault();closeViewer();return;}
+  const link=event.target.closest(".wc-free-grid a,.wc-resource-grid a");
+  if(!link)return;
+  const href=link.getAttribute("href");if(!href||href==="#")return;
+  event.preventDefault();event.stopPropagation();openResource(href,link.innerText.trim());
+ },true);
+ document.addEventListener("keydown",function(event){if(event.key==="Escape"&&!viewer.hidden)closeViewer();});
+})();
+</script>
 </body>
 </html>
