@@ -86,12 +86,10 @@ main{margin:0;padding:14px 13px calc(92px + env(safe-area-inset-bottom))}.top{ga
 }
 
 /* Lightweight New Year snowfall */
-#mentivoSnow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999;contain:strict}
-#mentivoSnow .snowflake{position:absolute;top:-14px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 0 5px rgba(150,190,255,.35);opacity:var(--opacity);animation:mentivoSnowFall var(--duration) linear var(--delay) infinite;will-change:transform}
-@keyframes mentivoSnowFall{0%{transform:translate3d(0,-15px,0)}50%{transform:translate3d(var(--drift),52vh,0)}100%{transform:translate3d(calc(var(--drift)*-.45),105vh,0)}}
-@media(max-width:680px){#mentivoSnow .snowflake{box-shadow:none}}
-@media(prefers-reduced-motion:reduce){#mentivoSnow{display:none}}
-
+#mentivoSnow{position:fixed!important;inset:0!important;width:100vw;height:100vh;overflow:hidden;pointer-events:none!important;z-index:2147483000!important;contain:layout paint}
+#mentivoSnow .snowflake{position:absolute;top:-30px;left:var(--x);display:block;color:#dceeff;font-family:Arial,sans-serif;font-size:var(--size);line-height:1;text-shadow:0 0 5px rgba(130,175,255,.45);opacity:var(--opacity);animation:mentivoSnowFall var(--duration) linear var(--delay) infinite}
+@keyframes mentivoSnowFall{from{transform:translate3d(0,-20px,0) rotate(0deg)}to{transform:translate3d(var(--drift),110vh,0) rotate(240deg)}}
+@media(prefers-reduced-motion:reduce){#mentivoSnow{display:none!important}}
 </style>
 </head>
 <body>
@@ -414,26 +412,35 @@ el("check").addEventListener("click", () => {
 
 open_("home");
 
-/* Decorative snowfall: lightweight and never blocks interaction */
-(() => {
-  const layer = document.getElementById("mentivoSnow");
-  if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const count = window.matchMedia("(max-width: 680px)").matches ? 13 : 24;
-  const fragment = document.createDocumentFragment();
-  for (let i = 0; i < count; i++) {
-    const flake = document.createElement("i");
-    flake.className = "snowflake";
-    flake.style.setProperty("--x", (Math.random() * 100) + "vw");
-    flake.style.setProperty("--size", (2 + Math.random() * 3) + "px");
-    flake.style.setProperty("--opacity", (0.35 + Math.random() * 0.5).toFixed(2));
-    flake.style.setProperty("--duration", (9 + Math.random() * 11) + "s");
-    flake.style.setProperty("--delay", (-Math.random() * 18) + "s");
-    flake.style.setProperty("--drift", (-22 + Math.random() * 44) + "px");
-    fragment.appendChild(flake);
-  }
-  layer.appendChild(fragment);
-})();
+/* Snowfall is initialized in its own script below. */
 
+</script>
+<script>
+/* Independent New Year snowfall layer */
+(function(){
+  function startSnow(){
+    var layer=document.getElementById("mentivoSnow");
+    if(!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    layer.textContent="";
+    var amount=window.innerWidth<=680?18:30;
+    var frag=document.createDocumentFragment();
+    for(var i=0;i<amount;i++){
+      var flake=document.createElement("span");
+      flake.className="snowflake";
+      flake.textContent="❄";
+      flake.style.setProperty("--x",Math.random()*100+"vw");
+      flake.style.setProperty("--size",(8+Math.random()*7)+"px");
+      flake.style.setProperty("--opacity",(0.35+Math.random()*0.55).toFixed(2));
+      flake.style.setProperty("--duration",(8+Math.random()*10)+"s");
+      flake.style.setProperty("--delay",(-Math.random()*18)+"s");
+      flake.style.setProperty("--drift",(-35+Math.random()*70)+"px");
+      frag.appendChild(flake);
+    }
+    layer.appendChild(frag);
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",startSnow);
+  else startSnow();
+})();
 </script>
 <script src="timer.js"></script>
 </body>
