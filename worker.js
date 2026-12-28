@@ -66,11 +66,11 @@ export default {
           const r = await fetch(feed.url, { headers: { "User-Agent": "MentivoLearning/1.0" } });
           if (!r.ok) return [];
           const xml = await r.text();
-          return [...xml.matchAll(/<item[\\s\\S]*?<\\/item>/gi)].map((m, i) => {
+          return [...xml.matchAll(/<item[\s\S]*?<\/item>/gi)].map((m, i) => {
             const item = m[0];
-            const get = (tag) => (item.match(new RegExp("<" + tag + "[^>]*>([\\s\\S]*?)<\\/" + tag + ">", "i")) || [,""])[1].replace(/<!\\[CDATA\\[|\\]\\]>/g,"").replace(/<[^>]+>/g," ").trim();
+            const get = (tag) => (item.match(new RegExp("<" + tag + "[^>]*>([\\s\\S]*?)<\\/" + tag + ">", "i")) || [,""])[1].replace(/<!\[CDATA\[|\]\]>/g,"").replace(/<[^>]+>/g," ").trim();
             const audio = (item.match(/<enclosure[^>]+url=["']([^"']+)["']/i) || item.match(/<media:content[^>]+url=["']([^"']+)["']/i) || [,""])[1];
-            const link = get("link") || (item.match(/<guid[^>]*>(https?:[^<]+)<\\/guid>/i)||[,""])[1];
+            const link = get("link") || (item.match(/<guid[^>]*>(https?:[^<]+)<\/guid>/i)||[,""])[1];
             return { id: feed.show + "-" + i + "-" + get("guid").slice(-20), title: get("title"), description: get("description").slice(0,420), audio, link, show: feed.show, level: feed.level, topic: feed.topic };
           }).filter(x => x.title && x.audio);
         } catch { return []; }
