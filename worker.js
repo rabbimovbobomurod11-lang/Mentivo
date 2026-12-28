@@ -55,6 +55,47 @@ export default {
     try { body = await request.json(); }
     catch { return json({ error: "Invalid JSON request." }, 400, corsOrigin); }
 
+    if (body.action === "podcast_feed") {
+      const feeds = [
+        { url: "https://podcasts.files.bbci.co.uk/p02pc9tn.rss", show: "BBC 6 Minute English", level: "B2", topic: "Society" },
+        { url: "https://learningenglish.voanews.com/podcast/?count=100&zoneId=1689", show: "VOA Learning English", level: "B1", topic: "Education" },
+        { url: "https://learningenglish.voanews.com/podcast/?zoneId=959", show: "VOA Learning English", level: "B2", topic: "Science" }
+      ];
+      const results = await Promise.all(feeds.map(async feed => {
+        try {
+          const r = await fetch(feed.url, { headers: { "User-Agent": "MentivoLearning/1.0" } });
+          if (!r.ok) return [];
+          const xml = await r.text();
+          return [...xml.matchAll(/<item[\\s\\S]*?<\\/item>/gi)].map((m, i) => {
+            const item = m[0];
+            const get = (tag) => (item.match(new RegExp("<" + tag + "[^>]*>([\\s\\S]*?)<\\/" + tag + ">", "i")) || [,""])[1].replace(/<!\\[CDATA\\[|\\]\\]>/g,"").replace(/<[^>]+>/g," ").trim();
+            const audio = (item.match(/<enclosure[^>]+url=["']([^"']+)["']/i) || item.match(/<media:content[^>]+url=["']([^"']+)["']/i) || [,""])[1];
+            const link = get("link") || (item.match(/<guid[^>]*>(https?:[^<]+)<\\/guid>/i)||[,""])[1];
+            return { id: feed.show + "-" + i + "-" + get("guid").slice(-20), title: get("title"), description: get("description").slice(0,420), audio, link, show: feed.show, level: feed.level, topic: feed.topic };
+          }).filter(x => x.title && x.audio);
+        } catch { return []; }
+      }));
+      const episodes = results.flat().slice(0, 250);
+      return json({ episodes, count: episodes.length }, 200, corsOrigin);
+    }
+
+    if (body.action === "podcast_transcript") {
+      const url = typeof body.url === "string" ? body.url : "";
+      if (!/^https:\\/\\/(www\\.)?(bbc\\.co\\.uk|learningenglish\\.voanews\\.com)\\//i.test(url)) {
+        return json({ error: "Transcript source is not on an approved publisher domain." }, 400, corsOrigin);
+      }
+      try {
+        const r = await fetch(url, { headers: { "User-Agent": "MentivoLearning/1.0" } });
+        if (!r.ok) throw new Error("Publisher page unavailable");
+        const page = await r.text();
+        const clean = page.replace(/<script[\\s\\S]*?<\\/script>/gi," ").replace(/<style[\\s\\S]*?<\\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/\\s+/g," ").trim();
+        const transcript = clean.length > 500 ? clean.slice(0, 16000) : "";
+        return json({ transcript, available: !!transcript }, 200, corsOrigin);
+      } catch {
+        return json({ error: "This publisher page does not expose a readable transcript to Mentivo." }, 502, corsOrigin);
+      }
+    }
+
     if (body.action === "translate") {
       const text = typeof body.text === "string" ? body.text.trim() : "";
       const context = typeof body.context === "string" ? body.context.slice(0, 1800) : "";
