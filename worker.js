@@ -79,6 +79,28 @@ export default {
       return json({ episodes, count: episodes.length }, 200, corsOrigin);
     }
 
+    if (body.action === "podcast_quiz") {
+      const title = typeof body.title === "string" ? body.title.slice(0,180) : "Listening episode";
+      const transcript = typeof body.transcript === "string" ? body.transcript.slice(0,7000) : "";
+      if (transcript.length < 500) return json({ error: "A full transcript is needed before generating the quiz." }, 400, corsOrigin);
+      try {
+        const result = await env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
+          messages: [
+            { role: "system", content: "Create exactly 10 English listening-comprehension multiple-choice questions based only on the supplied transcript. Return valid JSON only, in this schema: {\"questions\":[{\"question\":\"...\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":0}]} . Each answer is an integer 0-3. Do not include explanations or markdown." },
+            { role: "user", content: "Episode: " + title + "\nTranscript:\n" + transcript }
+          ],
+          max_tokens: 1800,
+          chat_template_kwargs: { enable_thinking: false }
+        });
+        const raw = result?.choices?.[0]?.message?.content || result?.response || "";
+        const parsed = JSON.parse(String(raw).replace(/^[\\s\\S]*?\\{/, "{").replace(/\\}[^}]*$/, "}"));
+        if (!Array.isArray(parsed.questions) || parsed.questions.length !== 10 || parsed.questions.some(q => !q.question || !Array.isArray(q.options) || q.options.length !== 4 || !Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3)) throw new Error("Invalid quiz format");
+        return json({ questions: parsed.questions }, 200, corsOrigin);
+      } catch {
+        return json({ error: "Mentivo AI could not generate a reliable quiz from this transcript." }, 502, corsOrigin);
+      }
+    }
+
     if (body.action === "podcast_transcript") {
       const url = typeof body.url === "string" ? body.url : "";
       if (!/^https:\\/\\/(www\\.)?(bbc\\.co\\.uk|learningenglish\\.voanews\\.com)\\//i.test(url)) {
