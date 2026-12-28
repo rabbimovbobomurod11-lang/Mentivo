@@ -130,6 +130,16 @@ main{margin:0;padding:14px 13px calc(92px + env(safe-area-inset-bottom))}.top{ga
  .mr-article-body{width:100%!important;max-width:none!important;margin:0!important}
  .mr-article-title,.mr-article-lead{max-width:none!important}
 }
+/* Desktop Reading Studio: expand the article center column */
+@media(min-width:1181px){
+ .mr-layout{display:grid!important;grid-template-columns:210px minmax(0,1fr) 250px!important;column-gap:12px!important;align-items:stretch}
+ .mr-library{width:auto!important;min-width:0}
+ .mr-reader{width:100%!important;min-width:0!important;grid-column:2}
+ .mr-ai{width:auto!important;min-width:0;grid-column:3}
+ .mr-article-content{width:100%!important;max-width:none!important;padding:32px clamp(28px,3vw,48px)!important}
+ .mr-article-body{width:100%!important;max-width:none!important;margin:0!important}
+ .mr-article-title,.mr-article-lead{max-width:none!important}
+}
 @media(max-width:1180px){.mr-layout{grid-template-columns:220px minmax(0,1fr)}.mr-ai{grid-column:1/-1;max-height:none}.mr-ai-chat{max-height:210px}.mr-ai-tools{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:760px){.mr-hero{min-height:0}.mr-hero-art{display:none}.mr-layout{grid-template-columns:1fr}.mr-library{max-height:460px}.mr-article-list{max-height:210px}.mr-reader{min-height:620px}.mr-article-content{max-height:650px;padding:20px 16px}.mr-ai{grid-column:auto}.mr-ai-tools{grid-template-columns:1fr}.mr-reader-top{padding:12px}.mr-reader-actions button{padding:7px}.mr-reader-footer{align-items:flex-start;flex-direction:column}.mr-reader-footer button{width:100%}}
 </style>
