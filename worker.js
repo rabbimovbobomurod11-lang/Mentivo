@@ -58,7 +58,7 @@ export default {
     if (body.action === "podcast_feed") {
       // CEFR labels are Mentivo estimates, not official publisher classifications.
       const feeds = [
-        { url: "https://learningenglish.voanews.com/podcast/?count=100&zoneId=1689", show: "VOA Learning English", level: "B1", topic: "Education" },
+        { url: "https://learningenglish.voanews.com/podcast/?count=20&zoneId=1689", show: "VOA Learning English", level: "B1", topic: "Education" },
         { url: "https://learningenglish.voanews.com/podcast/?zoneId=959", show: "VOA Learning English: Science", level: "B2", topic: "Science" },
         { url: "https://podcasts.files.bbci.co.uk/p02pc9tn.rss", show: "BBC 6 Minute English", level: "B2", topic: "Society" },
         { url: "https://podcasts.files.bbci.co.uk/p05hw4bq.rss", show: "BBC Learning English from the News", level: "B2", topic: "News" },
