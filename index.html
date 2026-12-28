@@ -872,11 +872,18 @@ wcSetFilter("all");
   $("mrAiContext").innerHTML='<span>ACTIVE ARTICLE</span><b>'+esc(article.title)+'</b><small>'+esc(article.category)+' · '+article.level+' reading level</small>';
   content.innerHTML='<div class="mr-empty"><div class="mr-empty-icon">⏳</div><h2>Loading your article…</h2><p>Retrieving the article and preparing the reading workspace.</p></div>';
   try{
-   const url="https://en.wikipedia.org/w/api.php?"+new URLSearchParams({action:"query",prop:"extracts|info",explaintext:"1",exchars:"13000",inprop:"url",redirects:"1",format:"json",origin:"*",titles:article.title});
-   const response=await fetch(url,{headers:{"Accept":"application/json"}});
+   const base="https://en.wikipedia.org/w/api.php?";
+   const params=new URLSearchParams({action:"query",prop:"extracts|info",explaintext:"1",exchars:"13000",inprop:"url",redirects:"1",format:"json",origin:"*",titles:article.title});
+   let response=await fetch(base+params.toString(),{headers:{"Accept":"application/json"}});
    if(!response.ok)throw new Error("Article source returned "+response.status);
-   const data=await response.json(),page=Object.values(data.query?.pages||{})[0];
-   if(!page||page.missing||!page.extract)throw new Error("Article is not available from the open source.");
+   let data=await response.json(),page=Object.values(data.query?.pages||{})[0];
+   if(!page||page.missing||!page.extract){
+    const searchParams=new URLSearchParams({action:"query",generator:"search",gsrsearch:article.title,gsrlimit:"1",prop:"extracts|info",explaintext:"1",exchars:"13000",inprop:"url",redirects:"1",format:"json",origin:"*"});
+    response=await fetch(base+searchParams.toString(),{headers:{"Accept":"application/json"}});
+    if(!response.ok)throw new Error("Article search returned "+response.status);
+    data=await response.json();page=Object.values(data.query?.pages||{})[0];
+   }
+   if(!page||!page.extract)throw new Error("No matching article was found in the open library.");
    const blocks=paragraphsFromExtract(page.extract);
    const lead=blocks[0]||"";
    content.innerHTML='<div class="mr-article-meta"><span class="mr-chip">'+esc(article.category)+'</span><span class="mr-chip level">'+article.level+' LEVEL</span><span class="mr-chip">OPEN KNOWLEDGE</span></div><h1 class="mr-article-title">'+esc(page.title||article.title)+'</h1><p class="mr-article-lead">'+wordify(lead)+'</p><div class="mr-article-body">'+blocks.slice(1).map((p,i)=>'<p>'+wordify(p)+'</p>').join("")+'</div><p class="mr-license-note">Content source: Wikipedia contributors. Reused under CC BY-SA; see the original page for full revision history and attribution.</p>';
