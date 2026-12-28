@@ -90,6 +90,12 @@ main{margin:0;padding:14px 13px calc(92px + env(safe-area-inset-bottom))}.top{ga
 #mentivoSnow .snowflake{position:absolute;top:-30px;left:var(--x);display:block;color:#dceeff;font-family:Arial,sans-serif;font-size:var(--size);line-height:1;text-shadow:0 0 5px rgba(130,175,255,.45);opacity:var(--opacity);animation:mentivoSnowFall var(--duration) linear var(--delay) infinite}
 @keyframes mentivoSnowFall{from{transform:translate3d(0,-20px,0) rotate(0deg)}to{transform:translate3d(var(--drift),110vh,0) rotate(240deg)}}
 @media(prefers-reduced-motion:reduce){#mentivoSnow{display:none!important}}
+
+/* IELTS Writing Academy — visual course navigation refresh */
+.wc-filter-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:26px 0 14px}.wc-filter-heading h3{margin:5px 0;font-size:1.35rem;letter-spacing:-.035em}.wc-filter-heading p{margin:0;font-size:.88rem}.wc-filter-count{padding:8px 13px;border:1px solid #e4e0fb;border-radius:999px;background:#f4f1ff;color:#5b48d5;font-size:.78rem;font-weight:850;white-space:nowrap}
+.wc-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 20px;position:relative;z-index:6}.wc-tab{display:flex;align-items:center;gap:11px;min-width:0;min-height:88px;padding:15px!important;margin:0!important;border:1px solid #e8e6f2!important;border-radius:18px!important;background:#fff!important;color:#292447!important;text-align:left!important;box-shadow:0 7px 18px #29204b08;cursor:pointer;touch-action:manipulation}.wc-tab:hover{transform:translateY(-3px);border-color:#c8befa!important;box-shadow:0 12px 25px #4d3ab51a}.wc-tab.active{border:1.5px solid #7965ed!important;background:linear-gradient(135deg,#f3f0ff,#fff)!important;box-shadow:0 10px 24px #6548f522, inset 0 0 0 1px #e4ddff}.wc-tab-icon{display:grid;place-items:center;flex:none;width:43px;height:43px;border-radius:14px;background:#eeeaff;color:#6548f5;font-size:1.25rem}.wc-tab[data-wfilter=task1] .wc-tab-icon{background:#e8f1ff}.wc-tab[data-wfilter=task2] .wc-tab-icon{background:#fff0e7}.wc-tab[data-wfilter=skills] .wc-tab-icon{background:#e5f7f1}.wc-tab-copy{display:flex;flex-direction:column;min-width:0;gap:2px}.wc-tab-copy b{font-size:.88rem;line-height:1.3}.wc-tab-copy small{font-size:.69rem;color:#85829a;line-height:1.35}.wc-tab-arrow{margin-left:auto;align-self:flex-start;color:#8d83c9;font-size:1rem}.wc-tab.active .wc-tab-arrow{color:#5b48d5}.wc-layout{display:grid;grid-template-columns:minmax(250px,.82fr) minmax(0,1.7fr);gap:16px;align-items:start}.wc-lesson-list{display:flex;flex-direction:column;gap:8px;min-width:0;padding:12px;border:1px solid #e8e6f2;border-radius:19px;background:#faf9ff;max-height:720px;overflow:auto}.wc-lesson-btn{display:flex!important;align-items:center;gap:11px;width:100%;min-height:66px;margin:0!important;padding:11px!important;border:1px solid transparent!important;border-radius:13px!important;background:transparent!important;text-align:left!important}.wc-lesson-btn:hover{background:#fff!important;border-color:#e8e3ff!important}.wc-lesson-btn.active{background:#fff!important;border-color:#d9d1ff!important;box-shadow:0 5px 14px #4d3ab511}.wc-num{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:11px;background:#eeecf7;color:#68617e;font-size:.8rem;font-weight:850}.wc-lesson-btn.active .wc-num{background:#6548f5;color:#fff}.wc-lesson-btn>span:nth-child(2){display:flex;flex-direction:column;min-width:0}.wc-lesson-btn b{font-size:.8rem;line-height:1.35}.wc-lesson-btn small{font-size:.68rem;color:#8a879d}.wc-done{margin-left:auto;color:#15966a;font-weight:900}.wc-detail{min-width:0;padding:24px;border:1px solid #e8e6f2;border-radius:20px;background:#fff;box-shadow:0 10px 28px #29204b08}.wc-detail h3{margin:8px 0 10px;font-size:1.45rem;line-height:1.25}.wc-detail h4{margin:20px 0 8px}.wc-detail li{margin:8px 0;color:#55536d}.wc-example,.wc-prompt{padding:15px 17px;border-radius:14px;line-height:1.7}.wc-example{background:#f4f1ff;border-left:3px solid #7965ed;color:#39315f}.wc-prompt{background:#eff8ff;border-left:3px solid #4d91d5;color:#254c70}.wc-quiz{margin-top:18px;padding:17px;border:1px solid #ebe8f5;border-radius:16px;background:#fbfaff}.wc-choice{display:block;width:100%;margin:8px 0!important;padding:11px 13px!important;border:1px solid #e7e4f0!important;border-radius:11px!important;background:#fff!important;text-align:left!important}.wc-choice.correct{border-color:#70c99b!important;background:#eafaf1!important}.wc-choice.wrong{border-color:#ef9a9a!important;background:#fff0f0!important}.wc-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.wc-primary,.wc-secondary{width:auto!important;margin:0!important;padding:11px 15px!important;border-radius:12px!important;font-weight:800}.wc-primary{background:#6548f5!important;color:#fff!important;border-color:#6548f5!important}.wc-secondary{background:#fff!important}.wc-secondary:disabled{opacity:.4;cursor:not-allowed}.wc-progress{padding:17px 20px!important}.wc-progress-top{display:flex;justify-content:space-between;gap:12px}.wc-track{height:9px;margin:10px 0;border-radius:99px;background:#eeecf6;overflow:hidden}.wc-track i{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#6548f5,#a28df9);transition:width .3s}.wc-workspace{margin-top:24px!important}
+@media(max-width:900px){.wc-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.wc-layout{grid-template-columns:1fr}.wc-lesson-list{max-height:340px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.wc-detail{padding:19px}}
+@media(max-width:520px){.wc-filter-heading{align-items:flex-start}.wc-filter-heading h3{font-size:1.08rem}.wc-tabs{gap:8px}.wc-tab{min-height:82px;padding:10px!important;gap:8px}.wc-tab-icon{width:35px;height:35px;font-size:1rem;border-radius:11px}.wc-tab-copy b{font-size:.76rem}.wc-tab-copy small{font-size:.62rem}.wc-tab-arrow{display:none}.wc-lesson-list{grid-template-columns:1fr;max-height:300px;padding:8px}.wc-lesson-btn{min-height:58px}.wc-detail{padding:16px}.wc-detail h3{font-size:1.2rem}}
 </style>
 </head>
 <body>
@@ -129,7 +135,13 @@ main{margin:0;padding:14px 13px calc(92px + env(safe-area-inset-bottom))}.top{ga
 <div id="writing" hidden>
   <div class="section-head"><div><span class="eyebrow">ACADEMIC IELTS · COMPLETE COURSE</span><h2>✍️ IELTS Writing Academy</h2><p>Task 1 va Task 2 uchun bosqichma-bosqich darslar, namunalar va mashqlar.</p></div><span class="section-mark">WRITING</span></div>
   <section class="wc-progress"><div class="wc-progress-top"><b>Kurs progressi</b><strong id="wcProgressText">0 / 14 dars</strong></div><div class="wc-track"><i id="wcProgressBar"></i></div><small id="wcProgressHint">Birinchi darsdan boshlang.</small></section>
-  <div class="wc-tabs" role="group" aria-label="Kurs bo‘limlari"><button class="wc-tab active" data-wfilter="all">Barchasi</button><button class="wc-tab" data-wfilter="task1">Task 1</button><button class="wc-tab" data-wfilter="task2">Task 2</button><button class="wc-tab" data-wfilter="skills">Writing skills</button></div>
+  <div class="wc-filter-heading"><div><span class="eyebrow">CHOOSE YOUR PATH</span><h3>Qaysi Writing bo‘limidan boshlaymiz?</h3><p>Bo‘limni tanlang — tegishli darslar darhol pastda ochiladi.</p></div><span class="wc-filter-count" id="wcFilterCount">14 ta dars</span></div>
+  <div class="wc-tabs" role="group" aria-label="Kurs bo‘limlari">
+    <button type="button" class="wc-tab active" data-wfilter="all" aria-pressed="true"><span class="wc-tab-icon">✦</span><span class="wc-tab-copy"><b>Barchasi</b><small>14 ta dars</small></span><span class="wc-tab-arrow">↗</span></button>
+    <button type="button" class="wc-tab" data-wfilter="task1" aria-pressed="false"><span class="wc-tab-icon">📊</span><span class="wc-tab-copy"><b>Academic Task 1</b><small>5 ta dars · Charts & diagrams</small></span><span class="wc-tab-arrow">↗</span></button>
+    <button type="button" class="wc-tab" data-wfilter="task2" aria-pressed="false"><span class="wc-tab-icon">✍️</span><span class="wc-tab-copy"><b>Academic Task 2</b><small>6 ta dars · Essays</small></span><span class="wc-tab-arrow">↗</span></button>
+    <button type="button" class="wc-tab" data-wfilter="skills" aria-pressed="false"><span class="wc-tab-icon">⚡</span><span class="wc-tab-copy"><b>Writing Skills</b><small>3 ta dars · Core techniques</small></span><span class="wc-tab-arrow">↗</span></button>
+  </div>
   <div class="wc-layout"><aside class="wc-lesson-list" id="wcLessonList" aria-label="Darslar ro‘yxati"></aside><article class="wc-detail" id="wcLessonDetail" aria-live="polite"><p>Darsni tanlang.</p></article></div>
   <section class="wc-workspace"><div class="section-head"><div><span class="eyebrow">YOUR WRITING SPACE</span><h3>📝 Essay workspace</h3><p>Yozgan ishingiz avtomatik saqlanadi. Keyin davom ettirishingiz mumkin.</p></div></div>
     <label for="essay"><b>Essay savoli</b></label><p id="wcEssayPrompt">Some people believe that university education should be free for everyone. To what extent do you agree or disagree?</p>
@@ -498,51 +510,30 @@ function wcSetFilter(filter){
  const allowed=["all","task1","task2","skills"];
  wcFilter=allowed.includes(filter)?filter:"all";
  document.querySelectorAll(".wc-tab[data-wfilter]").forEach(button=>{
-  const selected=button.getAttribute("data-wfilter")===wcFilter;
+  const selected=button.dataset.wfilter===wcFilter;
   button.classList.toggle("active",selected);
   button.setAttribute("aria-pressed",selected?"true":"false");
  });
  const visible=wcVisible();
- if(visible.length && !visible.some(item=>item.index===wcActive)) wcActive=visible[0].index;
+ const count=visible.length;
+ const countLabel=el("wcFilterCount");
+ if(countLabel) countLabel.textContent=count+" ta dars";
+ if(count && !visible.some(item=>item.index===wcActive)) wcActive=visible[0].index;
  wcSave("mentivoWritingActive",wcActive);
  wcRenderList();
- wcRenderDetail();
+ if(count) wcRenderDetail();
+ else el("wcLessonDetail").textContent="Bu bo‘limda hozircha dars yo‘q.";
 }
+/* One delegated handler for mouse, touch and keyboard activation. */
 document.querySelectorAll(".wc-tab[data-wfilter]").forEach(button=>{
  button.type="button";
- button.setAttribute("aria-pressed",button.getAttribute("data-wfilter")==="all"?"true":"false");
- button.onclick=function(event){
+ button.addEventListener("click",event=>{
   event.preventDefault();
-  event.stopPropagation();
-  wcSetFilter(this.getAttribute("data-wfilter"));
- };
+  wcSetFilter(button.dataset.wfilter);
+ });
 });
 wcUpdateProgress();
 wcSetFilter("all");
-
-/* Robust delegated Writing filters: capture taps even if other page handlers interfere. */
-document.addEventListener("click", function(event){
-  const button = event.target && event.target.closest ? event.target.closest(".wc-tab[data-wfilter]") : null;
-  if(!button) return;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-  const filter = button.getAttribute("data-wfilter");
-  const allowed = ["all","task1","task2","skills"];
-  if(!allowed.includes(filter)) return;
-  wcSetFilter(filter);
-}, true);
-
-/* Keep the filter controls above nearby layout layers on touch and desktop. */
-const wcTabBar = document.querySelector(".wc-tabs");
-if(wcTabBar){
-  wcTabBar.style.position = "relative";
-  wcTabBar.style.zIndex = "5";
-  wcTabBar.style.pointerEvents = "auto";
-  wcTabBar.querySelectorAll(".wc-tab").forEach(button => {
-    button.style.pointerEvents = "auto";
-    button.style.touchAction = "manipulation";
-  });
-}
 
 </script>
 <script>
