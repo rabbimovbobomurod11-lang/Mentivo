@@ -75,8 +75,9 @@ export default {
             const item = m[0];
             const get = (tag) => (item.match(new RegExp("<" + tag + "[^>]*>([\\s\\S]*?)<\\/" + tag + ">", "i")) || [, ""])[1].replace(/<!\[CDATA\[|\]\]>/g,"").replace(/<[^>]+>/g," ").trim();
             const audio = (item.match(/<enclosure[^>]+url=["']([^"']+)["']/i) || item.match(/<media:content[^>]+url=["']([^"']+)["']/i) || [, ""])[1];
+            const decodedAudio = audio.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
             const link = get("link") || (item.match(/<guid[^>]*>(https?:[^<]+)<\/guid>/i)||[, ""])[1];
-            return { id: feed.show + "-" + i + "-" + get("guid").slice(-20), title: get("title"), description: get("description").slice(0,420), audio, link, show: feed.show, level: feed.level, topic: feed.topic, levelNote: feed.level === "C2" ? "Advanced authentic listening; estimated C1-C2, not an official CEFR rating." : "Estimated by Mentivo; not an official CEFR rating." };
+            return { id: feed.show + "-" + i + "-" + get("guid").slice(-20), title: get("title"), description: get("description").slice(0,420), audio: decodedAudio, link, show: feed.show, level: feed.level, topic: feed.topic, levelNote: feed.level === "C2" ? "Advanced authentic listening; estimated C1-C2, not an official CEFR rating." : "Estimated by Mentivo; not an official CEFR rating." };
           }).filter(x => x.title && x.audio).slice(0, 100);
         } catch { return []; }
       }));
