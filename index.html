@@ -494,8 +494,31 @@ function wcRenderDetail(){
  actions.append(complete,prev,next);box.append(tag,h,goal,h4,ul,exTitle,ex,promptTitle,prompt,quiz,actions);
  el("wcEssayPrompt").textContent=d.prompt;
 }
-document.querySelectorAll("[data-wfilter]").forEach(b=>b.addEventListener("click",()=>{wcFilter=b.dataset.wfilter;document.querySelectorAll("[data-wfilter]").forEach(x=>x.classList.toggle("active",x===b));wcRenderList();if(!wcVisible().some(x=>x.index===wcActive))wcSelect(wcVisible()[0].index);}));
-wcUpdateProgress();wcRenderList();wcRenderDetail();
+function wcSetFilter(filter){
+ const allowed=["all","task1","task2","skills"];
+ wcFilter=allowed.includes(filter)?filter:"all";
+ document.querySelectorAll(".wc-tab[data-wfilter]").forEach(button=>{
+  const selected=button.getAttribute("data-wfilter")===wcFilter;
+  button.classList.toggle("active",selected);
+  button.setAttribute("aria-pressed",selected?"true":"false");
+ });
+ const visible=wcVisible();
+ if(visible.length && !visible.some(item=>item.index===wcActive)) wcActive=visible[0].index;
+ wcSave("mentivoWritingActive",wcActive);
+ wcRenderList();
+ wcRenderDetail();
+}
+document.querySelectorAll(".wc-tab[data-wfilter]").forEach(button=>{
+ button.type="button";
+ button.setAttribute("aria-pressed",button.getAttribute("data-wfilter")==="all"?"true":"false");
+ button.onclick=function(event){
+  event.preventDefault();
+  event.stopPropagation();
+  wcSetFilter(this.getAttribute("data-wfilter"));
+ };
+});
+wcUpdateProgress();
+wcSetFilter("all");
 
 </script>
 <script>
