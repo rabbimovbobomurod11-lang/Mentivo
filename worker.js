@@ -86,7 +86,7 @@ export default {
         const result = await env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
           messages: [
             { role: "system", content: "You are a professional English-to-Uzbek translator. Translate the user's English text into natural, accurate Uzbek. Preserve meaning, tone and names. If a single word has multiple meanings, use the supplied context and briefly mention the most likely meaning. Return only the Uzbek translation, with a short parenthetical clarification only when essential." },
-            { role: "user", content: "Context: " + context + "\\n\\nTranslate into Uzbek: " + text }
+            { role: "user", content: "Context: " + context + "\n\nTranslate into Uzbek: " + text }
           ],
           max_tokens: 700,
           chat_template_kwargs: { enable_thinking: false }
