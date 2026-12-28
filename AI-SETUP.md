@@ -1,40 +1,46 @@
-# Mentivo AI backend setup
+# Mentivo AI — free setup
 
-Mentivo is hosted on GitHub Pages, which serves static files and cannot safely hold an OpenAI API key. This repository includes a Cloudflare Worker backend in `worker.js`.
+Mentivo uses a Cloudflare Worker as a private backend and Cloudflare Workers AI for text generation. GitHub Pages cannot safely store AI credentials.
 
-## Before setup
-An adult parent/guardian should manage the AI provider account, billing, API key, and deployment. API usage may incur charges. Never commit an API key to GitHub or place it in `index.html`.
+## Cost
+Cloudflare currently documents a Workers AI free allocation of 10,000 Neurons per day on the Workers Free plan. If the daily free allocation is exhausted, requests fail until the allocation resets. Do not upgrade to a paid plan for this setup. Check the official pricing page before enabling anything: https://developers.cloudflare.com/workers-ai/platform/pricing/
 
-## 1. Create the backend
-1. In Cloudflare, create a new Worker.
-2. Paste the contents of `worker.js` into its editor and deploy.
-3. In the Worker settings, open **Settings → Variables and Secrets**.
-4. Add a Secret named `OPENAI_API_KEY` with the API key value.
-5. Optionally add a plain variable named `OPENAI_MODEL` if your project uses a different supported model. The default in this file is `gpt-6.3-astra`.
-6. Deploy the Worker again after setting secrets.
+Some models or account features may have separate requirements. If the dashboard asks for a payment method, paid plan, or upgrade, stop and review it with a parent/guardian rather than continuing.
 
-Cloudflare's official secrets guide: https://developers.cloudflare.com/workers/configuration/secrets/
+## Adult-managed account
+Because account and service terms can have age requirements, a parent or legal guardian should create/manage the Cloudflare account and review its terms. Do not share passwords, API keys, or payment information in chat or commit them to GitHub.
 
-## 2. Connect Mentivo
-After deploying, copy the Worker URL. In `index.html`, set this line to that URL:
+## 1. Create the Worker
+1. A parent/guardian signs in to Cloudflare.
+2. Open **Workers & Pages** and create a Worker.
+3. Paste the repository's `worker.js` contents into the Worker editor and deploy.
+4. Open the Worker **Settings → Bindings** section.
+5. Add a **Workers AI** binding with the variable/binding name exactly `AI`.
+6. Save and deploy again.
 
-```js
-const endpoint=window.MENTIVO_AI_ENDPOINT||"";
-```
+Official guide: https://developers.cloudflare.com/workers-ai/get-started/dashboard/
+Binding details: https://developers.cloudflare.com/workers-ai/configuration/bindings/
 
-For the first simple setup, replace the empty string with the Worker URL plus the route if you use one, for example:
+## 2. Connect the Worker to Mentivo
+1. Copy the deployed Worker URL (it ends in `.workers.dev`).
+2. In `index.html`, find:
+   `const endpoint=window.MENTIVO_AI_ENDPOINT||"";`
+3. Replace the empty string with the Worker URL, for example:
+   `const endpoint="https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev";`
+4. Commit the change to the GitHub repository.
+5. Wait for GitHub Pages to update, then open Mentivo → AI Tutor.
 
-```js
-const endpoint="https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev";
-```
+The Worker only accepts requests from the Mentivo GitHub Pages origin and local development origins listed in `worker.js`.
 
-Commit the change to GitHub. The Worker currently allows the Mentivo GitHub Pages origin and local Wrangler preview origins.
+## 3. Free usage limit
+The current documented free allocation is 10,000 Neurons per day. The exact number of messages depends on model, prompt length, and answer length. If the limit is reached, the Worker returns a friendly limit message and does not switch to paid usage. Do not enable a paid plan just to continue chatting.
 
-## 3. Test
-Open Mentivo, go to AI Tutor, send a short test question, then test a follow-up question to verify conversation context.
+## 4. Test
+Send a short test question, then ask a follow-up question to check chat context. If the Worker says its AI binding is missing, check that the binding name is exactly `AI` and redeploy.
 
-## Notes
-- The browser sends the recent chat turns to the Worker; this starter backend does not store chat transcripts in a database.
-- A small in-memory guard is not a production-grade abuse/rate-limit system. Before public launch, add durable per-user rate limits, usage budgets, and monitoring.
-- Do not ask learners to submit passwords, payment data, or sensitive personal information.
-- The API model must be enabled for the provider project. If the default model is unavailable, set `OPENAI_MODEL` to a model available to that project.
+## Privacy and limitations
+- The browser sends only the recent chat turns needed for context to the Worker.
+- This starter version does not store chat transcripts in a database.
+- Do not send passwords, payment data, private documents, or other sensitive personal information.
+- This is a learning assistant, not an official IELTS/SAT scoring service.
+- Free-tier quotas and model availability can change; re-check the official pricing and model documentation periodically.
