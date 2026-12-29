@@ -7,7 +7,7 @@ addBack(hub,"Back to lessons",()=>activate("lessons"));
 /* Writing runner and result retain their own Back-to-library controls. */
 }else{
 const runner=root.querySelector("#spMockRunner"),result=root.querySelector("#spMockResult"),hub=root.querySelector("#spMockLibrary");
-addBack(hub,"Back to lessons",()=>activate("lessons"));
+/* Speaking library owns its Back-to-lessons button in speaking-library.js; do not inject a second one here. */
 /* Speaking runner and result retain their own native navigation controls. */
 }
 const tabs=switcher.querySelectorAll("[data-lm-tab]");function activate(which){const isLessons=which==="lessons";lessons.hidden=!isLessons;mocks.hidden=isLessons;tabs.forEach(t=>{const on=t.dataset.lmTab===which;t.classList.toggle("is-active",on);t.setAttribute("aria-selected",String(on))});try{sessionStorage.setItem("mentivo_"+c.id+"_active_tab",which)}catch(e){}}tabs.forEach(t=>t.addEventListener("click",()=>activate(t.dataset.lmTab)));activate("lessons");});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();
