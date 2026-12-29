@@ -35,3 +35,7 @@
  color:#fff!important;-webkit-text-fill-color:#fff!important;
  box-shadow:0 10px 22px rgba(92,73,209,.3)!important;transform:translateY(-2px)!important
 }
+
+/* Task 1 visuals are inline SVG so charts render without data-URL image restrictions. */
+#writing .ww-visual-canvas{display:block;width:100%;overflow:hidden;border-radius:10px;background:#fff}
+#writing .ww-visual-canvas svg{display:block;width:100%;height:auto;max-height:390px}
