@@ -231,7 +231,19 @@ main{margin:0;padding:14px 13px calc(92px + env(safe-area-inset-bottom))}.top{ga
     <div class="wc-editor-meta"><p id="wordCount">So‘zlar: 0</p><span id="essayStatus" aria-live="polite"></span><button class="btn" id="saveEssay">Saqlash</button></div>
   </section>
 </div>
-<div id="speaking" hidden><h2>🎙️ IELTS Speaking Practice</h2><section><b>Part 1 · Daily routine</b><p>1. What time of day do you usually feel most productive?</p><p>2. Do you prefer studying alone or with other people?</p><p>3. How do you usually relax after a busy day?</p></section><section><b>Part 2 · Cue card</b><p>Describe a skill you would like to learn in the future.</p><p>You should say what the skill is, why you want to learn it, how you would learn it, and explain how it might help you.</p><p>Preparation: 1 minute · Speaking: 1–2 minutes</p></section><section><b>Part 3 · Discussion</b><p>1. Why do people need to keep learning throughout their lives?</p><p>2. Should schools focus more on practical skills?</p><p>3. How has technology changed the way people learn?</p></section></div>
+<div id="speaking" hidden class="speaking-studio">
+ <div class="section-head"><div><span class="eyebrow">MENTIVO · IELTS SPEAKING STUDIO</span><h2>🎙️ Speaking Examiner</h2><p>Realistic practice · Voice interaction · AI feedback</p></div><span class="section-mark">SPEAKING</span></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0"><button class="btn" type="button" data-sp-mode="voice">🎧 Voice AI Examiner</button><button class="btn" type="button" data-sp-mode="record">⏺ Recording Examiner</button></div>
+ <section class="sp-panel"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><b id="spModeTitle">🎧 Voice AI Examiner</b><span id="spStatus" aria-live="polite">Ready</span></div>
+ <label for="spPart"><b>IELTS section</b></label><select id="spPart" style="padding:10px;border-radius:10px"><option value="1">Part 1 · Interview</option><option value="2">Part 2 · Long turn</option><option value="3">Part 3 · Discussion</option></select>
+ <div id="spQuestion" style="margin:18px 0;padding:18px;border-radius:14px;background:var(--surface,#f4f5fa)"><small>EXAMINER QUESTION</small><h3 id="spQuestionText">What do you enjoy doing in your free time?</h3></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn" id="spAsk">▶ Ask question</button><button class="btn" id="spNext">Next question →</button><button class="btn" id="spStart">🎙 Start speaking</button><button class="btn" id="spStop" disabled>Stop</button></div>
+ <label for="spAnswer"><b>Your transcript / answer</b></label><textarea id="spAnswer" rows="6" placeholder="Your recognized speech or typed answer appears here…" style="width:100%;padding:13px;border-radius:12px;border:1px solid #ccd0dc;font:inherit"></textarea>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="spRecord">⏺ Start recording</button><button class="btn" id="spRecordStop" disabled>Stop recording</button><button class="btn" id="spPlay" disabled>▶ Play recording</button><button class="btn" id="spAnalyse">✦ Analyse with AI</button></div>
+ <audio id="spAudio" controls hidden style="width:100%;margin-top:12px"></audio><div id="spFeedback" aria-live="polite" style="margin-top:16px"></div>
+ <p style="font-size:12px;opacity:.7">Microphone access requires permission. Voice recognition availability depends on your browser. Recording stays in this browser session until you leave or reload.</p>
+ </section>
+</div>
 <div id="tutor" hidden class="mentivo-ai-page">
  <section class="mai-topbar"><div class="mai-brand"><div class="mai-logo">M</div><div><span>MENTIVO</span><h2>AI Learning Assistant</h2></div></div><div class="mai-top-actions"><span class="mai-status"><i></i> AI workspace</span><button type="button" id="tutorClear" class="mai-newchat">＋ New chat</button></div></section>
  <div class="mai-workspace">
@@ -999,6 +1011,30 @@ wcSetFilter("all");
  async function ask(q){if(!q.trim())return;$("podAiAnswer").textContent="Mentivo AI is thinking…";try{const d=await call("chat",{message:q,subject:"IELTS Listening · "+(active?.title||"Podcast")});$("podAiAnswer").textContent=d.reply||d.error||"No answer"}catch(e){$("podAiAnswer").textContent=e.message}}
  $("podAskAi").onclick=()=>ask($("podAiQuestion").value);$("podAiQuestion").onkeydown=e=>{if(e.key==="Enter")ask(e.target.value)};$("podExplain").onclick=()=>ask("Explain this podcast in Uzbek, including its main ideas, key vocabulary and difficult expressions: "+(active?.title||""));
  load();
+})();
+</script>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id); const root=$("speaking"); if(!root||root.dataset.studioReady)return; root.dataset.studioReady="1";
+ const banks={
+ "1":["What do you enjoy doing in your free time?","Do you prefer studying in the morning or evening?","Do you enjoy spending time with friends?","What kind of music do you usually listen to?","Has your daily routine changed recently?"],
+ "2":["Describe a person who has influenced you. You should say who this person is, how you know them, what qualities they have, and explain why they influenced you."],
+ "3":["Why do some people become role models?","Can schools teach students important life skills?","How has technology changed communication?","Do young people and older people learn differently?"]
+ };
+ let indexes={"1":0,"2":0,"3":0},recognition=null,recorder=null,chunks=[],recordUrl=null,mode="voice";
+ const question=()=>banks[$("spPart").value][indexes[$("spPart").value]%banks[$("spPart").value].length];
+ function show(){ $("spQuestionText").textContent=question(); }
+ $("spPart").onchange=show;
+ $("spNext").onclick=()=>{let p=$("spPart").value;indexes[p]++;show();};
+ document.querySelectorAll("[data-sp-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.spMode;$("spModeTitle").textContent=mode==="voice"?"🎧 Voice AI Examiner":"⏺ Recording Examiner";$("spStatus").textContent=mode==="voice"?"Voice mode selected":"Recording mode selected";});
+ $("spAsk").onclick=()=>{if(!("speechSynthesis"in window)){ $("spStatus").textContent="Speech playback is not supported";return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(question());u.lang="en-US";speechSynthesis.speak(u);};
+ $("spStart").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("spStatus").textContent="Speech recognition is not supported here. Type your answer or use recording.";return;}try{recognition=new SR();recognition.lang="en-US";recognition.continuous=true;recognition.interimResults=true;recognition.onresult=e=>{let final="";for(let i=0;i<e.results.length;i++)final+=e.results[i][0].transcript+" ";$("spAnswer").value=final.trim();};recognition.onerror=e=>$("spStatus").textContent="Mic: "+e.error;recognition.onend=()=>$("spStatus").textContent="Recognition stopped";recognition.start();$("spStatus").textContent="Listening…";$("spStart").disabled=true;$("spStop").disabled=false;}catch(e){$("spStatus").textContent=e.message;}};
+ $("spStop").onclick=()=>{if(recognition)recognition.stop();$("spStart").disabled=false;$("spStop").disabled=true;};
+ $("spRecord").onclick=async()=>{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){$("spStatus").textContent="Audio recording is not supported in this browser.";return;}try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});if(recordUrl)URL.revokeObjectURL(recordUrl);recordUrl=URL.createObjectURL(blob);$("spAudio").src=recordUrl;$("spAudio").hidden=false;$("spPlay").disabled=false;stream.getTracks().forEach(t=>t.stop());$("spStatus").textContent="Recording ready to replay";};recorder.start();$("spRecord").disabled=true;$("spRecordStop").disabled=false;$("spStatus").textContent="Recording…";}catch(e){$("spStatus").textContent="Microphone permission: "+e.message;}};
+ $("spRecordStop").onclick=()=>{if(recorder&&recorder.state!=="inactive")recorder.stop();$("spRecord").disabled=false;$("spRecordStop").disabled=true;};
+ $("spPlay").onclick=()=> $("spAudio").play();
+ $("spAnalyse").onclick=async()=>{const answer=$("spAnswer").value.trim();if(!answer){$("spFeedback").textContent="Please record or type an answer first.";return;}const btn=$("spAnalyse");btn.disabled=true;$("spFeedback").textContent="Mentivo AI is analysing your answer…";const prompt="Act as a supportive IELTS Speaking examiner. Assess this candidate answer to the question: "+question()+"\nCandidate answer: "+answer+"\nGive an estimated IELTS speaking band range (not an official score), and separate feedback for Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, and Pronunciation. Important: pronunciation cannot be reliably assessed from a transcript, so clearly say that audio is needed and do not guess. Give 3 specific corrections and a stronger natural sample answer. Explain feedback in Uzbek, with English examples.";try{const endpoint=window.MENTIVO_AI_ENDPOINT||"https://rapid-recipe-e9bf.rabbimovbobomurod11.workers.dev";const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:prompt,subject:"IELTS Speaking Examiner"})});const data=await res.json();if(!res.ok)throw Error(data.error||"AI service unavailable");$("spFeedback").textContent=data.reply||data.response||data.message||JSON.stringify(data);}catch(e){$("spFeedback").textContent="AI feedback could not load: "+e.message;}finally{btn.disabled=false;}};
+ show();
 })();
 </script>
 </body>
