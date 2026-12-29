@@ -905,33 +905,49 @@ wcSetFilter("all");
 })();
 </script>
 <script>
-(()=>{
- const $=id=>document.getElementById(id); const root=$("speaking"); if(!root||root.dataset.studioReady)return; root.dataset.studioReady="1";
- const banks={
- "1":["What do you enjoy doing in your free time?","Do you prefer studying in the morning or evening?","Do you enjoy spending time with friends?","What kind of music do you usually listen to?","Has your daily routine changed recently?"],
- "2":["Describe a person who has influenced you. You should say who this person is, how you know them, what qualities they have, and explain why they influenced you."],
- "3":["Why do some people become role models?","Can schools teach students important life skills?","How has technology changed communication?","Do young people and older people learn differently?"]
- };
- let indexes={"1":0,"2":0,"3":0},recognition=null,recorder=null,chunks=[],recordUrl=null,mode="voice";
- const question=()=>banks[$("spPart").value][indexes[$("spPart").value]%banks[$("spPart").value].length];
- function show(){ $("spQuestionText").textContent=question(); }
- $("spPart").onchange=show;
- $("spNext").onclick=()=>{let p=$("spPart").value;indexes[p]++;show();};
- document.querySelectorAll("[data-sp-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.spMode;$("spModeTitle").textContent=mode==="voice"?"🎧 Voice AI Examiner":"⏺ Recording Examiner";$("spStatus").textContent=mode==="voice"?"Voice mode selected":"Recording mode selected";});
- $("spAsk").onclick=()=>{if(!("speechSynthesis"in window)){ $("spStatus").textContent="Speech playback is not supported";return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(question());u.lang="en-US";speechSynthesis.speak(u);};
- $("spStart").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("spStatus").textContent="Speech recognition is not supported here. Type your answer or use recording.";return;}try{recognition=new SR();recognition.lang="en-US";recognition.continuous=true;recognition.interimResults=true;recognition.onresult=e=>{let final="";for(let i=0;i<e.results.length;i++)final+=e.results[i][0].transcript+" ";$("spAnswer").value=final.trim();};recognition.onerror=e=>$("spStatus").textContent="Mic: "+e.error;recognition.onend=()=>$("spStatus").textContent="Recognition stopped";recognition.start();$("spStatus").textContent="Listening…";$("spStart").disabled=true;$("spStop").disabled=false;}catch(e){$("spStatus").textContent=e.message;}};
- $("spStop").onclick=()=>{if(recognition)recognition.stop();$("spStart").disabled=false;$("spStop").disabled=true;};
- $("spRecord").onclick=async()=>{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){$("spStatus").textContent="Audio recording is not supported in this browser.";return;}try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});if(recordUrl)URL.revokeObjectURL(recordUrl);recordUrl=URL.createObjectURL(blob);$("spAudio").src=recordUrl;$("spAudio").hidden=false;$("spPlay").disabled=false;stream.getTracks().forEach(t=>t.stop());$("spStatus").textContent="Recording ready to replay";};recorder.start();$("spRecord").disabled=true;$("spRecordStop").disabled=false;$("spStatus").textContent="Recording…";}catch(e){$("spStatus").textContent="Microphone permission: "+e.message;}};
- $("spRecordStop").onclick=()=>{if(recorder&&recorder.state!=="inactive")recorder.stop();$("spRecord").disabled=false;$("spRecordStop").disabled=true;};
- $("spPlay").onclick=()=> $("spAudio").play();
- $("spAnalyse").onclick=async()=>{const answer=$("spAnswer").value.trim();if(!answer){$("spFeedback").textContent="Please record or type an answer first.";return;}const btn=$("spAnalyse");btn.disabled=true;$("spFeedback").textContent="Mentivo AI is analysing your answer…";const prompt="Act as a supportive IELTS Speaking examiner. Assess this candidate answer to the question: "+question()+"\nCandidate answer: "+answer+"\nGive an estimated IELTS speaking band range (not an official score), and separate feedback for Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, and Pronunciation. Important: pronunciation cannot be reliably assessed from a transcript, so clearly say that audio is needed and do not guess. Give 3 specific corrections and a stronger natural sample answer. Explain feedback in Uzbek, with English examples.";try{const endpoint=window.MENTIVO_AI_ENDPOINT||"https://rapid-recipe-e9bf.rabbimovbobomurod11.workers.dev";const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:prompt,subject:"IELTS Speaking Examiner"})});const data=await res.json();if(!res.ok)throw Error(data.error||"AI service unavailable");$("spFeedback").textContent=data.reply||data.response||data.message||JSON.stringify(data);}catch(e){$("spFeedback").textContent="AI feedback could not load: "+e.message;}finally{btn.disabled=false;}};
- show();
-})();
-</script>
-
-<script>
 (()=>{const parent={ielts:"home",ieltsMock:"ielts",sat:"home",satMath:"sat",satEnglish:"sat",satVocab:"sat",satMock:"sat",vocab:"ielts",listening:"ielts",reading:"ielts",writing:"ielts",speaking:"ielts",profile:"home",tutor:"home",results:"home"};const names={home:"Home",ielts:"IELTS",ieltsMock:"IELTS",sat:"SAT",satMath:"SAT",satEnglish:"SAT",satVocab:"SAT",satMock:"SAT",vocab:"Vocabulary",listening:"Listening",reading:"Reading",writing:"Writing",speaking:"Speaking",profile:"Profile",tutor:"AI Tutor",results:"Results"};Object.keys(parent).forEach(id=>{const page=document.getElementById(id);if(!page||page.querySelector(':scope > .mentivo-back'))return;const b=document.createElement('button');b.type='button';b.className='mentivo-back';b.textContent='← Back to '+names[parent[id]];b.onclick=()=>{if(typeof open_==='function')open_(parent[id]);};const anchor=page.querySelector(':scope > .section-head,:scope > .sp-hero,:scope > .mr-hero');if(anchor)anchor.insertAdjacentElement('beforebegin',b);else page.insertAdjacentElement('afterbegin',b)});})();
 </script>
-<style>.mentivo-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:10px 15px;border:1px solid #dedaf5;border-radius:12px;background:#fff;color:#5546ad;font-weight:800;cursor:pointer;box-shadow:0 4px 12px #30266b0a;transition:.18s}.mentivo-back:hover{transform:translateX(-2px);border-color:#a99cf0;background:#f7f5ff}.sp-cue-card{margin:16px 0;padding:20px 22px;border:1px solid #d7e4f5;border-radius:17px;background:linear-gradient(135deg,#f0f6ff,#fff)}.sp-cue-card h3{margin:8px 0;color:#203451}.sp-cue-card p,.sp-cue-card li{color:#526783}.sp-cue-card ul{margin:8px 0;padding-left:22px}.sp-cue-prep{margin:8px 12px 0 0;padding:10px 14px;border:0;border-radius:11px;background:#376cae;color:white;font-weight:800}.sp-cue-prep:disabled{opacity:.65}.sp-cue-card #spCueCountdown{color:#376cae;font-variant-numeric:tabular-nums}</style>
+<style>.mentivo-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:10px 15px;border:1px solid #dedaf5;border-radius:12px;background:#fff;color:#5546ad;font-weight:800;cursor:pointer;box-shadow:0 4px 12px #30266b0a;transition:.18s}.mentivo-back:hover{transform:translateX(-2px);border-color:#a99cf0;background:#f7f5ff}.sp-cue-card{margin:16px 0;padding:20px 22px;border:1px solid #d7e4f5;border-radius:17px;background:linear-gradient(135deg,#f0f6ff,#fff)}.sp-cue-card h3{margin:8px 0;color:#203451}.sp-cue-card p,.sp-cue-card li{color:#526783}.sp-cue-card ul{margin:8px 0;padding-left:22px}.sp-cue-prep{margin:8px 12px 0 0;padding:10px 14px;border:0;border-radius:11px;background:#376cae;color:white;font-weight:800}.sp-cue-prep:disabled{opacity:.65}.sp-cue-card #spCueCountdown{color:#376cae;font-variant-numeric:tabular-nums}
+/* Speaking controls: stable contrast across hover, focus and press */
+#speaking .sp-assessment-tabs .sp-assessment-tab,
+#speaking #spRunFullAssessment{
+  background:#e7f0ff!important;
+  color:#244f83!important;
+  border:1px solid #9bbbe0!important;
+  box-shadow:0 5px 14px rgba(40,91,145,.12)!important;
+}
+#speaking .sp-assessment-tabs .sp-assessment-tab:hover,
+#speaking #spRunFullAssessment:hover{
+  background:#cfe2ff!important;
+  color:#173e6b!important;
+  border-color:#6f9ed2!important;
+}
+#speaking .sp-assessment-tabs .sp-assessment-tab:focus-visible,
+#speaking #spRunFullAssessment:focus-visible{
+  outline:3px solid #6b9bd2!important;
+  outline-offset:3px!important;
+}
+#speaking .sp-assessment-tabs .sp-assessment-tab.active{
+  background:#315f9c!important;
+  color:#fff!important;
+  border-color:#315f9c!important;
+}
+#speaking .sp-assessment-tabs .sp-assessment-tab:disabled,
+#speaking #spRunFullAssessment:disabled{
+  background:#d8e1ed!important;
+  color:#46566b!important;
+  opacity:1!important;
+  cursor:wait!important;
+}
+#speaking #spStart{
+  background:linear-gradient(110deg,#315f9c,#397f9e)!important;
+  color:#fff!important;
+}
+#speaking #spStart:hover,
+#speaking #spStart:focus-visible{
+  background:linear-gradient(110deg,#244c80,#286d89)!important;
+  color:#fff!important;
+}
+</style>
 </body>
 </html>
