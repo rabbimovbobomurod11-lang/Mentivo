@@ -188,3 +188,27 @@
   .lm-tab>span{width:50px!important;height:50px!important;font-size:1.6rem!important}
 }
 @media(prefers-reduced-motion:reduce){.lm-tab,.lm-tab:before,.lm-panel{transition:none!important;animation:none!important}}
+
+
+/* Start Test CTA contrast: never fade to a white background on hover/focus/press */
+#speaking #spMockGrid .sp-mock-card button,
+#speaking #spMockGrid .sp-mock-card button:hover,
+#speaking #spMockGrid .sp-mock-card button:focus,
+#speaking #spMockGrid .sp-mock-card button:focus-visible,
+#speaking #spMockGrid .sp-mock-card button:active,
+#speaking #spMockStartPanel #spMockStart,
+#speaking #spMockStartPanel #spMockStart:hover,
+#speaking #spMockStartPanel #spMockStart:focus,
+#speaking #spMockStartPanel #spMockStart:focus-visible,
+#speaking #spMockStartPanel #spMockStart:active{
+ background:linear-gradient(110deg,#245fbd,#4e83dc)!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ border:1px solid #245fbd!important;filter:none!important;opacity:1!important
+}
+#speaking #spMockGrid .sp-mock-card button:hover,
+#speaking #spMockStartPanel #spMockStart:hover{
+ background:linear-gradient(110deg,#194f9f,#376fc7)!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ box-shadow:0 10px 22px rgba(36,95,189,.3)!important;transform:translateY(-2px)!important
+}
+#speaking #spMockStartPanel #spMockStart:disabled{opacity:.75!important;cursor:wait}
