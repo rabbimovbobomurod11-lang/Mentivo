@@ -949,5 +949,119 @@ wcSetFilter("all");
   color:#fff!important;
 }
 </style>
+
+<script>
+/* Mentivo AI Tutor: handle chat locally without submitting/reloading the page. */
+(function(){
+ const form=document.getElementById("tutorForm");
+ const input=document.getElementById("tutorInput");
+ const messages=document.getElementById("tutorMessages");
+ const send=form&&form.querySelector('button[type="submit"]');
+ const notice=document.getElementById("tutorConnectionNotice");
+ const subjectLabel=document.getElementById("tutorCurrentSubject");
+ const clear=document.getElementById("tutorClear");
+ if(!form||!input||!messages||!send)return;
+
+ const endpoint="https://rapid-recipe-e9bf.rabbimovbobomurod11.workers.dev/";
+ let subject="IELTS Writing";
+ let history=[];
+ let busy=false;
+
+ function addMessage(text,role){
+   const row=document.createElement("div");
+   row.className="mai-bubble "+(role==="user"?"user":"assistant");
+   const avatar=document.createElement("div");
+   avatar.className="mai-bubble-icon";
+   avatar.textContent=role==="user"?"You":"M";
+   const content=document.createElement("div");
+   content.className="mai-bubble-content";
+   content.textContent=text;
+   row.append(avatar,content);
+   messages.appendChild(row);
+   messages.scrollTop=messages.scrollHeight;
+   return content;
+ }
+ function setBusy(value){
+   busy=value;
+   send.disabled=value;
+   send.textContent=value?"…":"↑";
+   send.setAttribute("aria-label",value?"AI is responding":"Send message");
+   input.disabled=value;
+ }
+ async function ask(question){
+   if(!question||busy)return;
+   const welcome=messages.querySelector(".mai-welcome");
+   if(welcome)welcome.remove();
+   addMessage(question,"user");
+   const waiting=addMessage("Mentivo AI is thinking…","assistant");
+   history.push({role:"user",content:question});
+   history=history.slice(-10);
+   setBusy(true);
+   if(notice)notice.hidden=true;
+   try{
+     const response=await fetch(endpoint,{
+       method:"POST",
+       headers:{"Content-Type":"application/json"},
+       body:JSON.stringify({message:question,subject:subject,history:history})
+     });
+     let data={};
+     try{data=await response.json();}catch(_){}
+     if(!response.ok)throw new Error(data.error||("Server error ("+response.status+")"));
+     const reply=String(data.reply||data.answer||"").trim();
+     if(!reply)throw new Error("AI bo‘sh javob qaytardi. Qayta urinib ko‘ring.");
+     waiting.textContent=reply;
+     history.push({role:"assistant",content:reply});
+     history=history.slice(-10);
+     const status=document.querySelector(".mai-status");
+     if(status)status.innerHTML="<i></i> AI connected";
+   }catch(error){
+     waiting.textContent="Mentivo AI javob bera olmadi: "+(error.message||"Ulanish xatosi")+". Birozdan keyin qayta urinib ko‘ring.";
+     if(notice){
+       notice.hidden=false;
+       const p=notice.querySelector("p");
+       if(p)p.textContent="AI server bilan ulanishda xatolik yuz berdi. "+(error.message||"Internet yoki Worker sozlamasini tekshiring.");
+     }
+   }finally{
+     setBusy(false);
+     input.disabled=false;
+     input.focus();
+     messages.scrollTop=messages.scrollHeight;
+   }
+ }
+ form.addEventListener("submit",function(event){
+   event.preventDefault();
+   event.stopPropagation();
+   const question=input.value.trim();
+   if(!question||busy)return;
+   input.value="";
+   ask(question);
+ });
+ input.addEventListener("keydown",function(event){
+   if(event.key==="Enter"&&!event.shiftKey){
+     event.preventDefault();
+     if(typeof form.requestSubmit==="function")form.requestSubmit();
+     else send.click();
+   }
+ });
+ document.querySelectorAll("[data-tutor-subject]").forEach(button=>{
+   button.addEventListener("click",function(){
+     subject=button.dataset.tutorSubject||"General study";
+     document.querySelectorAll("[data-tutor-subject]").forEach(item=>item.classList.toggle("active",item===button));
+     if(subjectLabel)subjectLabel.textContent=subject;
+   });
+ });
+ document.querySelectorAll("[data-tutor-prompt]").forEach(button=>{
+   button.addEventListener("click",function(){ask(button.dataset.tutorPrompt||"");});
+ });
+ if(clear)clear.addEventListener("click",function(){
+   if(busy)return;
+   history=[];
+   messages.innerHTML='<div class="mai-welcome"><div class="mai-welcome-icon">✦</div><span class="mai-kicker">YOUR PERSONAL AI STUDY PARTNER</span><h1>What are we learning today?</h1><p>IELTS, SAT yoki ingliz tili bo‘yicha savolingizni yozing. Birgalikda bosqichma-bosqich ishlaymiz.</p><div class="mai-starter-grid"><button type="button" data-tutor-prompt="Teach me IELTS Academic Writing Task 1 from the beginning, with a clear example and a practice question."><span>📊</span><b>Master IELTS Task 1</b><small>Learn charts, maps and processes</small></button><button type="button" data-tutor-prompt="Teach me how to write a high-quality IELTS Task 2 opinion essay. Show the structure and a model introduction."><span>📝</span><b>Improve my essays</b><small>Structure, arguments and feedback</small></button><button type="button" data-tutor-prompt="Give me a challenging SAT Math algebra question and guide me step by step without revealing the answer immediately."><span>∑</span><b>Practise SAT Math</b><small>Step-by-step problem solving</small></button><button type="button" data-tutor-prompt="Help me improve my English grammar. Give me a short diagnostic exercise and explain my mistakes in Uzbek."><span>🔤</span><b>Fix my grammar</b><small>Understand mistakes and improve</small></button></div></div>';
+   messages.querySelectorAll("[data-tutor-prompt]").forEach(button=>button.addEventListener("click",()=>ask(button.dataset.tutorPrompt||"")));
+   input.value="";
+ });
+})();
+</script>
+
 </body>
 </html>
