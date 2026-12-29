@@ -3,14 +3,14 @@ const t1=[["Line graph","The line graph shows the percentage of commuters using 
 const t2=[["Education","Some people believe schools should focus more on practical skills than academic subjects. To what extent do you agree or disagree?"],["Technology","Some people think technological progress has made people less sociable. Others believe it has improved communication. Discuss both views and give your opinion."],["Environment","Governments should invest more in public transport rather than building new roads. To what extent do you agree or disagree?"],["Work","More employees are choosing to work from home. Do the advantages of this development outweigh the disadvantages?"],["Health","Preventing illness is more important than treating it. Why might this be the case, and what measures could governments take?"],["Cities","Young people are moving from rural areas to cities. What problems does this cause, and what solutions can you suggest?"],["Culture","Museums and art galleries should be free to enter. To what extent do you agree or disagree?"],["Society","The gap between rich and poor is increasing. What problems can this cause, and what measures could reduce it?"],["Media","News organisations should publish more positive news instead of focusing on negative events. Discuss both views and give your opinion."],["Globalisation","International tourism has become increasingly common. Do the advantages of this trend outweigh its disadvantages?"]];
 const bank=Array.from({length:100},(_,i)=>{
  const base=t1[i%10],variant=Math.floor(i/10),factor=1+(variant-4.5)*0.055,offset=(variant-4.5)*3;
- const raw=base[2].split("\\n").map((line,row)=>line.split("|").map((cell,col)=>{
+ const raw=base[2].split(/\r?\n/).map((line,row)=>line.split("|").map((cell,col)=>{
    if(row===0||col===0||!cell.trim())return cell;
    return cell.replace(/-?\\d[\\d,]*(?:\\.\\d+)?/g,match=>{
      const n=Number(match.replace(/,/g,""));if(!Number.isFinite(n))return match;
      const scaled=Math.max(1,Math.round(n*factor+offset));
      return match.includes(",")?scaled.toLocaleString("en-US"):String(scaled);
    });
- }).join(" | ")).join("\\n");
+ }).join(" | ")).join("\n");
  const settings=[
   ["European city","commuters"],["coastal city","residents"],["capital city","workers"],["university town","students"],["regional centre","households"],["large metropolitan area","visitors"],["industrial city","employees"],["northern city","families"],["suburban district","local people"],["international city","young adults"]
  ];
