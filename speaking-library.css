@@ -8,3 +8,21 @@
 .sp-mock-runner #spMockPrep{background:#fff5df;border:1px solid #e8c87f;color:#80520b}
 .sp-mock-runner #spMockSpeakTimer{background:#fff0f0;border:1px solid #efbfc4;color:#bd2638}
 .sp-mock-runner #spMockSpeakTimer.sp-mock-time-warning{background:#bd2638;color:#fff;animation:spMockPulse 1s infinite}
+
+/* Full IELTS-style Speaking examination layout */
+.sp-mock-runner{max-width:900px;margin:24px auto;padding:clamp(18px,3vw,32px);border:1px solid #dce4ef;border-radius:22px;background:#fff;box-shadow:0 16px 44px rgba(24,45,78,.09)}
+.sp-exam-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:#435574;font-size:.88rem;font-weight:800;letter-spacing:.04em}
+.sp-mock-runner #spMockTitle{font-size:clamp(1.3rem,3vw,1.8rem);margin:14px 0;color:#1f3150}
+.sp-mock-runner #spMockQuestion{min-height:130px;display:flex;align-items:center;padding:clamp(18px,3vw,30px);border:1px solid #dce5f1;border-left:5px solid #315f9c;border-radius:16px;background:#f5f8fd;color:#253957;font-size:clamp(1.1rem,2.3vw,1.35rem);line-height:1.55}
+.sp-mock-runner #spMockPrep,.sp-mock-runner #spMockSpeakTimer{display:block;width:max-content;max-width:100%;padding:13px 18px;border-radius:13px;font-size:1.05rem;font-weight:900;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.sp-mock-runner #spMockPrep{background:#fff5df;border:1px solid #e8c87f;color:#80520b}
+.sp-mock-runner #spMockSpeakTimer{background:#fff0f0;border:1px solid #efbfc4;color:#bd2638}
+.sp-mock-runner #spMockSpeakTimer.sp-mock-time-warning{background:#bd2638;color:#fff;animation:spMockPulse 1s infinite}
+.sp-mock-runner #spMockNotes{display:block;width:100%;margin:12px 0;padding:12px;border:1px dashed #c4a35e;border-radius:12px;background:#fffaf0}
+.sp-mock-runner #spMockAnswer{display:block;width:100%;margin:12px 0;padding:14px;border:1px solid #d6dfec;border-radius:12px;min-height:130px;font-size:1rem;line-height:1.5}
+.sp-mock-runner .sp-runner-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.sp-mock-runner button{min-height:44px;padding:10px 18px;border-radius:10px;font-weight:800}
+.sp-mock-runner #spMockNext:disabled{opacity:.55;cursor:not-allowed}
+.sp-mock-runner #spMockStatus{min-height:24px;color:#52627c;font-size:.92rem}
+@keyframes spMockPulse{50%{opacity:.68}}
+@media(max-width:600px){.sp-exam-top{align-items:flex-start;flex-direction:column}.sp-mock-runner .sp-runner-actions button{flex:1 1 100%}}
