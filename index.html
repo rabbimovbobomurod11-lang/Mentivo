@@ -928,5 +928,10 @@ wcSetFilter("all");
  show();
 })();
 </script>
+
+<script>
+(()=>{const parent={ielts:"home",ieltsMock:"ielts",sat:"home",satMath:"sat",satEnglish:"sat",satVocab:"sat",satMock:"sat",vocab:"ielts",listening:"ielts",reading:"ielts",writing:"ielts",speaking:"ielts",profile:"home",tutor:"home",results:"home"};const names={home:"Home",ielts:"IELTS",ieltsMock:"IELTS",sat:"SAT",satMath:"SAT",satEnglish:"SAT",satVocab:"SAT",satMock:"SAT",vocab:"Vocabulary",listening:"Listening",reading:"Reading",writing:"Writing",speaking:"Speaking",profile:"Profile",tutor:"AI Tutor",results:"Results"};Object.keys(parent).forEach(id=>{const page=document.getElementById(id);if(!page||page.querySelector(':scope > .mentivo-back'))return;const b=document.createElement('button');b.type='button';b.className='mentivo-back';b.textContent='← Back to '+names[parent[id]];b.onclick=()=>{if(typeof open_==='function')open_(parent[id]);};const anchor=page.querySelector(':scope > .section-head,:scope > .sp-hero,:scope > .mr-hero');if(anchor)anchor.insertAdjacentElement('beforebegin',b);else page.insertAdjacentElement('afterbegin',b)});})();
+</script>
+<style>.mentivo-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:10px 15px;border:1px solid #dedaf5;border-radius:12px;background:#fff;color:#5546ad;font-weight:800;cursor:pointer;box-shadow:0 4px 12px #30266b0a;transition:.18s}.mentivo-back:hover{transform:translateX(-2px);border-color:#a99cf0;background:#f7f5ff}.sp-cue-card{margin:16px 0;padding:20px 22px;border:1px solid #d7e4f5;border-radius:17px;background:linear-gradient(135deg,#f0f6ff,#fff)}.sp-cue-card h3{margin:8px 0;color:#203451}.sp-cue-card p,.sp-cue-card li{color:#526783}.sp-cue-card ul{margin:8px 0;padding-left:22px}.sp-cue-prep{margin:8px 12px 0 0;padding:10px 14px;border:0;border-radius:11px;background:#376cae;color:white;font-weight:800}.sp-cue-prep:disabled{opacity:.65}.sp-cue-card #spCueCountdown{color:#376cae;font-variant-numeric:tabular-nums}</style>
 </body>
 </html>
