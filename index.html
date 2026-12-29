@@ -284,6 +284,8 @@ main{margin:0;padding:14px 13px calc(92px + env(safe-area-inset-bottom))}.top{ga
 <script>
 const el = id => document.getElementById(id);
 const make = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
 // [savol, variantlar, to'g'ri javob (0 dan), tushuntirish]
 function quiz(id, list) {
@@ -459,8 +461,7 @@ el("search").onkeydown = e => {
   if (e.key === "Enter" && page) open_(page);
 };
 
-const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
-const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
 
 // Mavzu: [nom, maqola, [so'z, tarjima]]
 const topics = [
