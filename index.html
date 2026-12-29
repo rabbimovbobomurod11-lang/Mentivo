@@ -135,7 +135,8 @@ main{margin:0;padding:14px 13px calc(92px + env(safe-area-inset-bottom))}.top{ga
 </style>
 <style id="podcastStyles">
 .pod-hero{display:flex;justify-content:space-between;align-items:center;padding:24px 28px;border-radius:20px;background:linear-gradient(115deg,#171b3e,#44358c 58%,#7864d8);color:white;margin-bottom:14px}.pod-hero h2{margin:5px 0;font-size:1.7rem}.pod-hero p{margin:0;color:#ddd8f8}.pod-hero-stat{text-align:right;display:grid}.pod-hero-stat b{font-size:2rem}.pod-hero-stat span{font-size:.7rem}.pod-levels,.pod-categories{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.pod-levels button,.pod-categories button{padding:8px 12px;border:1px solid #e5e1f1;border-radius:25px;background:white;color:#625b7d;cursor:pointer}.pod-levels .active,.pod-categories .active{background:#5b49c9;color:white}.pod-workspace{display:grid;grid-template-columns:270px minmax(0,1fr);gap:14px}.pod-library,.pod-main{background:#fff;border:1px solid #e9e6f2;border-radius:16px;padding:14px;min-width:0}.pod-library>small{display:block;color:#888;margin:4px 0 10px}.pod-library input,.pod-ai-row input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #e5e1ef;border-radius:9px}.pod-list{display:flex;flex-direction:column;gap:7px;max-height:720px;overflow:auto;margin-top:10px}.pod-episode{padding:10px;text-align:left;border:1px solid transparent;border-radius:10px;background:#faf9fe;cursor:pointer;color:#37324e}.pod-episode.active{border-color:#bdb2f5;background:#f1eeff}.pod-episode b,.pod-episode small{display:block}.pod-episode b{font-size:.78rem}.pod-episode small{font-size:.66rem;color:#89839c;margin-top:4px}.pod-now{display:flex;align-items:center;gap:14px}.pod-cover{width:90px;height:90px;flex:none;border-radius:15px;background:linear-gradient(140deg,#25264f,#8975e6);display:grid;place-content:center;text-align:center;color:white;font-size:2rem}.pod-cover small{font-size:.45rem}.pod-now h2{margin:5px 0;font-size:1.2rem}.pod-now p{font-size:.75rem;color:#888;margin:0}.pod-player{margin:15px 0;padding:14px;border-radius:13px;background:#f7f6fc}.pod-player-buttons{display:flex;align-items:center;justify-content:center;gap:12px}.pod-player-buttons button{padding:9px 12px;border:1px solid #e4e0ef;border-radius:9px;background:white;cursor:pointer}.pod-player-buttons .pod-play{box-sizing:border-box;width:46px;height:46px;min-width:46px;min-height:46px;flex:0 0 46px;padding:0;display:inline-flex;align-items:center;justify-content:center;line-height:1;border:0;border-radius:50%;background:#5c49cb;color:white;font-size:1.2rem;aspect-ratio:1}.pod-player select{padding:8px;border:1px solid #e4e0ef;border-radius:8px;background:white}.pod-timeline{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:.68rem}.pod-timeline input{flex:1;min-width:0;accent-color:#624bd1}.pod-player>small{color:#888;font-size:.65rem}.pod-tabs{display:flex;gap:8px;border-bottom:1px solid #eee;margin-top:12px}.pod-tabs button{padding:10px;border:0;border-bottom:2px solid transparent;background:none;cursor:pointer;color:#777}.pod-tabs .active{color:#5947c2;border-color:#5947c2}.pod-transcript{padding:15px 5px;max-height:480px;overflow:auto;line-height:1.85;font-size:.9rem}.pod-transcript p{margin:0 0 13px}.pod-word{cursor:pointer}.pod-word:hover,.pod-word.selected{background:#e8e2ff;color:#4935b6}.pod-inline-translation{margin:0 5px 14px;padding:12px 14px;border:1px solid #dcd4ff;border-radius:12px;background:#f7f5ff;color:#40348d;font-weight:600;font-size:.86rem}.pod-inline-translation[hidden]{display:none}.pod-question{padding:12px 0;border-bottom:1px solid #eee}.pod-question label{display:block;padding:6px;font-size:.8rem}.pod-submit,.pod-bottom-ai button,.pod-ai-row button{padding:9px 13px;border:0;border-radius:9px;background:#5b49c9;color:white;cursor:pointer}.pod-notes{padding:14px 2px;font-size:.82rem}.pod-translation,.pod-bottom-ai{padding:12px;border-radius:10px;background:#f7f5ff}.pod-ai-row{display:flex;gap:8px;margin-top:10px}.pod-bottom-ai{margin-top:12px}.pod-bottom-ai p{font-size:.75rem;color:#777}.pod-legacy{margin-top:15px;font-size:.8rem}.pod-legacy details{padding:12px;border:1px solid #eee;border-radius:10px}.pod-legacy summary{cursor:pointer;font-weight:700}@media(max-width:850px){.pod-workspace{grid-template-columns:1fr}.pod-list{max-height:250px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:550px){.pod-hero{padding:18px}.pod-hero-stat{display:none}.pod-main{padding:10px}.pod-cover{width:70px;height:70px}.pod-ai-row{flex-direction:column}.pod-list{grid-template-columns:1fr}}
-</style></head>
+</style><link rel="stylesheet" href="speaking.css">
+</head>
 <body>
 <div id="mentivoSnow" aria-hidden="true"></div>
 <nav id="side"><div class="brand"><img src="mentivo-logo.png" style="width:40px;height:40px;vertical-align:middle" alt="Mentivo belgisi"><span>Mentivo</span></div><button data-go="home">🏠 Home</button><button data-go="ielts">🎧 IELTS</button><button data-go="sat">🧮 SAT</button><div class="nav-caption">PREPARATION</div><button data-go="tutor">🤖 AI Tutor ✨</button><hr style="border-color:#2a2d5c"><button data-go="results">📊 Results</button><button data-go="profile">⚙️ Settings</button><button data-go="profile">👤 Profile</button><div class="aim"><img alt="" src="data:image/jpeg;base64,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"><b>🏆 Aim Higher!</b><p>Your next goal:<br>Band 8.0</p><button class="btn" data-go="listening">Let’s do it! →</button></div></nav>
@@ -232,18 +233,17 @@ main{margin:0;padding:14px 13px calc(92px + env(safe-area-inset-bottom))}.top{ga
   </section>
 </div>
 <div id="speaking" hidden class="speaking-studio">
- <div class="section-head"><div><span class="eyebrow">MENTIVO · IELTS SPEAKING STUDIO</span><h2>🎙️ Speaking Examiner</h2><p>Realistic practice · Voice interaction · AI feedback</p></div><span class="section-mark">SPEAKING</span></div>
- <div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0"><button class="btn" type="button" data-sp-mode="voice">🎧 Voice AI Examiner</button><button class="btn" type="button" data-sp-mode="record">⏺ Recording Examiner</button></div>
- <section class="sp-panel"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><b id="spModeTitle">🎧 Voice AI Examiner</b><span id="spStatus" aria-live="polite">Ready</span></div>
- <label for="spPart"><b>IELTS section</b></label><select id="spPart" style="padding:10px;border-radius:10px"><option value="1">Part 1 · Interview</option><option value="2">Part 2 · Long turn</option><option value="3">Part 3 · Discussion</option></select>
- <div id="spQuestion" style="margin:18px 0;padding:18px;border-radius:14px;background:var(--surface,#f4f5fa)"><small>EXAMINER QUESTION</small><h3 id="spQuestionText">What do you enjoy doing in your free time?</h3></div>
- <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn" id="spAsk">▶ Ask question</button><button class="btn" id="spNext">Next question →</button><button class="btn" id="spStart">🎙 Start speaking</button><button class="btn" id="spStop" disabled>Stop</button></div>
- <label for="spAnswer"><b>Your transcript / answer</b></label><textarea id="spAnswer" rows="6" placeholder="Your recognized speech or typed answer appears here…" style="width:100%;padding:13px;border-radius:12px;border:1px solid #ccd0dc;font:inherit"></textarea>
- <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="spRecord">⏺ Start recording</button><button class="btn" id="spRecordStop" disabled>Stop recording</button><button class="btn" id="spPlay" disabled>▶ Play recording</button><button class="btn" id="spAnalyse">✦ Analyse with AI</button></div>
- <audio id="spAudio" controls hidden style="width:100%;margin-top:12px"></audio><div id="spFeedback" aria-live="polite" style="margin-top:16px"></div>
- <p style="font-size:12px;opacity:.7">Microphone access requires permission. Voice recognition availability depends on your browser. Recording stays in this browser session until you leave or reload.</p>
- </section>
-</div>
+ <div class="sp-hero"><div><span class="sp-eyebrow">MENTIVO · IELTS SPEAKING STUDIO</span><h2>🎙️ Voice AI Examiner</h2><p>Practise IELTS Speaking with your interactive voice examiner.</p></div><span class="sp-live-pill"><i></i> VOICE MODE</span></div>
+ <section class="sp-setup" id="spSetup"><div class="sp-setup-copy"><span class="sp-eyebrow">YOUR PRACTICE SESSION</span><h3>Choose a speaking part</h3><p>Pick a section and start your mock interview.</p></div>
+ <div class="sp-part-grid"><button type="button" class="sp-part selected" data-sp-part="1"><span>01</span><b>Part 1</b><small>Introduction & interview</small><em>4–5 minutes</em></button><button type="button" class="sp-part" data-sp-part="2"><span>02</span><b>Part 2</b><small>Individual long turn</small><em>3–4 minutes</em></button><button type="button" class="sp-part" data-sp-part="3"><span>03</span><b>Part 3</b><small>Two-way discussion</small><em>4–5 minutes</em></button></div>
+ <div class="sp-setup-bottom"><label class="sp-voice-choice">Examiner accent<select id="spVoiceAccent"><option value="en-GB">British English</option><option value="en-US">American English</option></select></label><button type="button" class="btn" id="spStart">Start speaking test →</button></div><p class="sp-browser-note" id="spBrowserNote">Microphone access is requested only when you start recording. For best results, use a supported browser and allow microphone permission.</p></section>
+ <section class="sp-session" id="spSession" hidden><div class="sp-session-top"><div><span class="sp-eyebrow" id="spPartLabel">PART 1 · INTRODUCTION</span><h3 id="spSessionTitle">Let's begin.</h3></div><div class="sp-session-meta"><span id="spTurn">Question 1</span><span id="spClock">00:00</span></div></div>
+ <div class="sp-examiner"><div class="sp-avatar">✦</div><div class="sp-examiner-body"><span>MENTIVO EXAMINER</span><p id="spQuestion" aria-live="polite"></p><button type="button" class="sp-replay" id="spReplay">▶ Replay question</button></div></div>
+ <div class="sp-recorder" id="spRecorder"><div class="sp-recorder-status"><span class="sp-record-dot" id="spRecordDot"></span><b id="spStatus">Ready when you are</b><span id="spMicSupport"></span></div><div class="sp-wave" id="spWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <button type="button" class="sp-mic" id="spMic"><span>🎙️</span><b>Start recording</b></button><p class="sp-recorder-hint">Tap to start speaking, then tap again to stop.</p><label class="sp-answer-label" for="spAnswer">Or type your answer</label><textarea id="spAnswer" rows="3" placeholder="Type your answer here if speech recognition is unavailable..."></textarea>
+ <div class="sp-recorder-actions"><button type="button" class="outline-btn" id="spSendText">Send answer</button><button type="button" class="outline-btn" id="spFinish">Finish & get feedback</button><button type="button" class="sp-end" id="spExit">End session</button></div></div>
+ <div class="sp-conversation"><div class="sp-conversation-head"><b>Session transcript</b><span id="spTranscriptCount">0 answers</span></div><div id="spTranscript" class="sp-transcript" aria-live="polite"><p class="sp-empty">Your answers will appear here as you speak.</p></div></div>
+ <div class="sp-feedback" id="spFeedback" hidden><span class="sp-eyebrow">EXAMINER FEEDBACK</span><h3>Your speaking review</h3><div class="sp-feedback-body" id="spFeedbackBody"></div><button type="button" class="btn" id="spNewTest">Start another test</button></div></section></div>
 <div id="tutor" hidden class="mentivo-ai-page">
  <section class="mai-topbar"><div class="mai-brand"><div class="mai-logo">M</div><div><span>MENTIVO</span><h2>AI Learning Assistant</h2></div></div><div class="mai-top-actions"><span class="mai-status"><i></i> AI workspace</span><button type="button" id="tutorClear" class="mai-newchat">＋ New chat</button></div></section>
  <div class="mai-workspace">
@@ -754,117 +754,7 @@ wcSetFilter("all");
 <style>
 .wc-viewer[hidden]{display:none!important}.wc-viewer{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;padding:clamp(8px,2vw,24px)}.wc-viewer-backdrop{position:absolute;inset:0;background:rgba(13,12,32,.78);backdrop-filter:blur(7px)}.wc-viewer-dialog{position:relative;display:flex;flex-direction:column;width:min(1100px,100%);height:min(850px,94vh);min-height:300px;overflow:hidden;border:1px solid #e6e1f4;border-radius:20px;background:#fff;box-shadow:0 25px 90px #0005}.wc-viewer-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;border-bottom:1px solid #eeeaf5}.wc-viewer-header h3{margin:3px 0 0;font-size:1.05rem;color:#292447}.wc-viewer-close{width:40px;height:40px;border:0;border-radius:12px;background:#f1eff8;color:#3d365d;font-size:1.1rem;cursor:pointer}.wc-viewer-frame-wrap{flex:1;min-height:0;background:#f7f6fb}.wc-viewer-frame-wrap iframe{display:block;width:100%;height:100%;border:0;background:#fff}.wc-viewer-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-top:1px solid #eeeaf5;font-size:.78rem;color:#77738c}.wc-viewer-footer a{color:#5b48d5;font-weight:750;text-decoration:none}.wc-resource-grid a,.wc-free-grid a{cursor:pointer}@media(max-width:600px){.wc-viewer{padding:0}.wc-viewer-dialog{height:100dvh;width:100%;border-radius:0}.wc-viewer-header{padding:12px}.wc-viewer-footer{align-items:flex-start;flex-direction:column}}
 </style>
-<script>
-(function(){
- const viewer=document.getElementById("wcResourceViewer");
- if(!viewer)return;
- const frame=document.getElementById("wcViewerFrame");
- const title=document.getElementById("wcViewerTitle");
- const fallback=document.getElementById("wcViewerFallback");
- const note=document.getElementById("wcViewerNote");
- let lastFocus=null;
- function embedUrl(raw){
-  try{
-   const u=new URL(raw,location.href);
-   if(u.hostname==="www.youtube.com"||u.hostname==="youtube.com"){
-    if(u.pathname==="/watch"&&u.searchParams.get("v"))return "https://www.youtube-nocookie.com/embed/"+u.searchParams.get("v")+"?rel=0";
-    if(u.pathname.startsWith("/embed/"))return "https://www.youtube-nocookie.com"+u.pathname+u.search;
-   }
-   if(u.hostname==="youtu.be")return "https://www.youtube-nocookie.com/embed/"+u.pathname.slice(1)+"?rel=0";
-   return u.href;
-  }catch(e){return raw;}
- }
- function openResource(url,label){
-  const src=embedUrl(url);lastFocus=document.activeElement;title.textContent=label||"Study resource";fallback.href=url;
-  const isVideo=src.includes("youtube-nocookie.com/embed/");
-  const isPdf=/\\.pdf($|[?#])/i.test(url);
-  const isEmbeddable=isVideo||isPdf;
-  frame.style.display=isEmbeddable?"block":"none";
-  let guide=document.getElementById("wcViewerGuide");
-  if(!guide){
-   guide=document.createElement("div");guide.id="wcViewerGuide";guide.className="wc-viewer-guide";
-   frame.parentNode.appendChild(guide);
-  }
-  if(isEmbeddable){
-   guide.hidden=true;frame.src=src;
-   note.textContent=isVideo?"Video Mentivo ichida ijro etiladi.": "PDF hujjat Mentivo ichida ko‘rsatiladi.";
-  }else{
-   frame.src="about:blank";guide.hidden=false;
-   const lower=String(label||"").toLowerCase();
-   let topic="Ushbu material bo‘yicha asosiy yondashuv";
-   let steps=["Savol talabini aniqlang va topshiriqdagi kalit so‘zlarni belgilang.","Javob rejasini tuzing: har bir paragraf bitta aniq vazifani bajarsin.","Fikrlaringizni dalil yoki ma’lumot bilan rivojlantiring.","Yakunida task response, coherence, vocabulary va grammarni tekshiring."];
-   if(/bar|line|table|chart|pie/.test(lower)){topic="Charts: asosiy xususiyatlarni tanlash va taqqoslash";steps=["Grafik turi, mavzusi, vaqt oralig‘i va o‘lchov birliklarini aniqlang.","Eng yuqori/past ko‘rsatkichlar, keskin o‘zgarishlar va umumiy trendlarni belgilang.","Kirishda savolni o‘z so‘zlaringiz bilan qayta ifodalang.","Overview’da 2–3 ta asosiy xususiyatni yozing; keyin raqamlar bilan 2 ta detail paragraf tuzing."];}
-   else if(/map/.test(lower)){topic="Maps: joylashuv va o‘zgarishlarni tasvirlash";steps=["Xaritalardagi vaqt nuqtalarini va asosiy o‘zgarishlarni solishtiring.","O‘zgarmagan joylar bilan qo‘shilgan, olib tashlangan yoki qayta qurilgan obyektlarni ajrating.","passive voice va joylashuv iboralaridan tabiiy foydalaning.","Overview’da eng katta o‘zgarishlarni umumlashtiring, keyin hududlar bo‘yicha tafsilot bering."];}
-   else if(/process|diagram/.test(lower)){topic="Process: bosqichlar va ketma-ketlik";steps=["Jarayonning boshlanishi va tugashini aniqlang; bosqichlar sonini sanang.","Jarayon tabiiy yoki ishlab chiqarish jarayoni ekanini belgilang.","Ketma-ketlikni tartib bilan yozing; present simple va passive voice kerak bo‘lsa ishlating.","Har bir bosqichni aniq bog‘lovchilar bilan izohlang, diagrammada yo‘q ma’lumotni qo‘shmang."];}
-   else if(/opinion|agree|disagree/.test(lower)){topic="Opinion essay: aniq pozitsiyani himoya qilish";steps=["Savolning aynan qaysi fikrga munosabat so‘rayotganini aniqlang.","Kirishda pozitsiyangizni ravshan bildiring.","Har bir body paragrafda bitta asosiy sabab, izoh va misol keltiring.","Xulosada pozitsiyani qisqa qayta tasdiqlang; yangi argument qo‘shmang."];}
-   else if(/discussion|both views/.test(lower)){topic="Discussion essay: ikki qarashni tahlil qilish";steps=["Har ikki qarashni alohida aniqlang.","Birinchi body paragrafda birinchi qarashning sabablarini tushuntiring.","Ikkinchi body paragrafda ikkinchi qarashni tahlil qiling.","Savolda so‘ralgan bo‘lsa, o‘z fikringizni aniq va izchil bildiring."];}
-   else if(/advantage|disadvantage/.test(lower)){topic="Advantages and disadvantages: muvozanatli tahlil";steps=["Afzallik va kamchiliklarni savol doirasida tanlang.","Har bir asosiy fikrni sabab va natija bilan rivojlantiring.","Agar savol ‘outweigh’ desa, qaysi tomon kuchliroq ekanini aniq ayting.","Xulosada savolning barcha qismlariga javob bering."];}
-   else if(/problem|solution|cause/.test(lower)){topic="Problem–solution: sabab, muammo va yechim";steps=["Muammo yoki sabablarni aniq ajrating.","Har bir sababning oqibatini tushuntiring.","Yechimlarni muammolarga moslang va nima uchun ishlashini izohlang.","Umumiy gaplar o‘rniga amaliy, mantiqiy yechimlar yozing."];}
-   else if(/two-part|double|question/.test(lower)){topic="Two-part question: savolning ikkala qismiga javob";steps=["Promptdagi ikki savolni alohida belgilang.","Rejada har bir savolga javob beradigan alohida fikrlar ajrating.","Body paragraf(lar)da ikkala qismga yetarli chuqurlikda javob bering.","Yozib bo‘lgach, har ikki savolga aniq javob borligini tekshiring."];}
-   guide.innerHTML='<div class="wc-guide-inner"><span class="eyebrow">MENTIVO STUDY NOTES · IN-SITE</span><h2>'+escapeViewerText(label||"IELTS Writing resource")+'</h2><p>Bu manba sahifasi tashqi sayt tomonidan iframe ichida ko‘rsatish uchun cheklangan. Shuning uchun shu oynaning o‘zida mavzuga mos mustaqil Mentivo qo‘llanmasi ko‘rsatilmoqda.</p><h3>'+escapeViewerText(topic)+'</h3><ol>'+steps.map(item=>'<li>'+escapeViewerText(item)+'</li>').join("")+'</ol><p class="wc-guide-tip">Darsni davom ettirish uchun oynani yoping. Video darslar esa Mentivo ichidagi playerda ochiladi.</p></div>';
-   note.textContent="Manba embedni cheklagan; uning o‘rniga mavzuga mos Mentivo qo‘llanmasi ko‘rsatildi."
-  }
-  viewer.hidden=false;viewer.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
-  const close=viewer.querySelector(".wc-viewer-close");if(close)close.focus();
- }
- function escapeViewerText(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
- function closeViewer(){viewer.hidden=true;viewer.setAttribute("aria-hidden","true");frame.src="about:blank";document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus();}
- document.addEventListener("click",function(event){
-  const close=event.target.closest("[data-viewer-close]");if(close&&viewer.contains(close)){event.preventDefault();closeViewer();return;}
-  const link=event.target.closest(".wc-free-grid a,.wc-resource-grid a");
-  if(!link)return;
-  const href=link.getAttribute("href");if(!href||href==="#")return;
-  event.preventDefault();event.stopPropagation();openResource(href,link.innerText.trim());
- },true);
- document.addEventListener("keydown",function(event){if(event.key==="Escape"&&!viewer.hidden)closeViewer();});
-})();
-
-// Mentivo AI Tutor interface — secure API endpoint can be configured here once backend is deployed.
-(function(){
- const form=document.getElementById("tutorForm");if(!form)return;
- const input=document.getElementById("tutorInput"),messages=document.getElementById("tutorMessages");
- const subjectTitle=document.getElementById("tutorCurrentSubject"),clear=document.getElementById("tutorClear");
- const endpoint=window.MENTIVO_AI_ENDPOINT||"https://rapid-recipe-e9bf.rabbimovbobomurod11.workers.dev"; // Set this to your deployed secure Worker URL. Never put API secrets in this file.
- const connectionNotice=document.getElementById("tutorConnectionNotice");
- if(connectionNotice)connectionNotice.hidden=!!endpoint;
- let subject="IELTS Writing";
- function addBubble(text,role){
-  const wrap=document.createElement("div");wrap.className="mai-bubble "+(role==="user"?"user":"assistant");
-  const avatar=document.createElement("div");avatar.className="mai-bubble-icon";avatar.textContent=role==="user"?"You":"✦";
-  const body=document.createElement("div");body.className="mai-bubble-content";body.textContent=text;
-  wrap.append(avatar,body);messages.appendChild(wrap);messages.scrollTop=messages.scrollHeight;return wrap;
- }
- function addSystem(text){addBubble(text,"assistant");}
- async function send(text){
-  const q=String(text||"").trim();if(!q)return;
-  const welcome=messages.querySelector(".mai-welcome");if(welcome)welcome.remove();
-  addBubble(q,"user");input.value="";input.style.height="auto";
-  if(!endpoint){addSystem("Hozircha haqiqiy AI serveri ulanmagan. Men bu yerda oldindan yozilgan javoblarni AI deb ko‘rsatmayman. ChatGPT darajasidagi tabiiy suhbat, essay tahlili va SAT yechimlari uchun backend xizmatini ulash kerak. Backend tayyor bo‘lgach, shu chat sizning savolingizni AI modeliga yuborib, javobni shu oynada chiqaradi.");return;}
-  const typing=addBubble("","assistant");typing.querySelector(".mai-bubble-content").innerHTML='<span class="mai-typing"><i></i><i></i><i></i></span>';
-  try{
-   const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q,subject,history:[...messages.querySelectorAll(".mai-bubble")].slice(-12).map(x=>({role:x.classList.contains("user")?"user":"assistant",content:x.querySelector(".mai-bubble-content")?.textContent||""}))})});
-   if(!response.ok)throw new Error("AI service returned "+response.status);
-   const data=await response.json();const answer=data.reply||data.answer||data.message;
-   if(!answer)throw new Error("AI response is empty");
-   typing.querySelector(".mai-bubble-content").textContent=answer;
-  }catch(error){typing.querySelector(".mai-bubble-content").textContent="AI xizmatiga ulanishda muammo yuz berdi. Server sozlamalari va internet ulanishini tekshiring.";}
-  messages.scrollTop=messages.scrollHeight;
- }
- form.addEventListener("submit",e=>{e.preventDefault();send(input.value);});
- input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
- input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,160)+"px";});
- document.querySelectorAll("[data-tutor-subject]").forEach(btn=>btn.addEventListener("click",()=>{
-  subject=btn.dataset.tutorSubject;document.querySelectorAll("[data-tutor-subject]").forEach(x=>x.classList.toggle("active",x===btn));
-  subjectTitle.textContent=subject+" · Mentivo AI";if(!messages.querySelector(".mai-welcome"))addSystem(subject+" yo‘nalishi tanlandi. Savolingizni yozishingiz mumkin.");
- }));
- document.querySelectorAll("[data-tutor-prompt]").forEach(btn=>btn.addEventListener("click",()=>send(btn.dataset.tutorPrompt)));
- clear.addEventListener("click",()=>{
-  messages.innerHTML='<div class="mai-welcome"><div class="mai-welcome-icon">✦</div><span class="mai-kicker">YOUR PERSONAL AI STUDY PARTNER</span><h1>What are we learning today?</h1><p>IELTS, SAT yoki ingliz tili bo‘yicha savolingizni yozing. Birgalikda bosqichma-bosqich ishlaymiz.</p><div class="mai-starter-grid"><button type="button" data-tutor-prompt="Teach me IELTS Academic Writing Task 1 from the beginning, with a clear example and a practice question."><span>📊</span><b>Master IELTS Task 1</b><small>Learn charts, maps and processes</small></button><button type="button" data-tutor-prompt="Teach me how to write a high-quality IELTS Task 2 opinion essay. Show the structure and a model introduction."><span>📝</span><b>Improve my essays</b><small>Structure, arguments and feedback</small></button><button type="button" data-tutor-prompt="Give me a challenging SAT Math algebra question and guide me step by step without revealing the answer immediately."><span>∑</span><b>Practise SAT Math</b><small>Step-by-step problem solving</small></button><button type="button" data-tutor-prompt="Help me improve my English grammar. Give me a short diagnostic exercise and explain my mistakes in Uzbek."><span>🔤</span><b>Fix my grammar</b><small>Understand mistakes and improve</small></button></div></div>';
-  messages.querySelectorAll("[data-tutor-prompt]").forEach(btn=>btn.addEventListener("click",()=>send(btn.dataset.tutorPrompt)));
- });
-})();
-
-</script>
+<script src="speaking.js"></script>
 
 <script>
 /* Mentivo Reading Studio: 160 curated topics, on-demand open-licence reading, contextual translation and AI companion. */
