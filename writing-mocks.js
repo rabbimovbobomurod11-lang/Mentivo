@@ -11,44 +11,44 @@ function saveDraft(){if(!active)return;try{localStorage.setItem("mentivoWritingM
 function render(){const q=$("wwSearch").value.toLowerCase().trim(),items=bank.filter(x=>(String(x.id)+" "+x.topic).toLowerCase().includes(q));$("wwShown").textContent=items.length+" tests";$("wwGrid").innerHTML=items.map(x=>'<article class="ww-card"><div><span>MOCK '+String(x.id).padStart(3,"0")+'</span><small>ACADEMIC · FULL TEST</small></div><h3>'+esc(x.topic)+'</h3><p>'+esc(x.a[0])+' + Task 2 essay</p><button type="button" data-wwid="'+x.id+'">Start full mock →</button></article>').join("")}
 function switchTask(n){phase=n;$("wwTask1").hidden=n!==1;$("wwTask2").hidden=n!==2;document.querySelectorAll("[data-wwtab]").forEach(b=>b.classList.toggle("active",Number(b.dataset.wwtab)===n));$("wwNext").textContent=n===1?"Go to Task 2 →":"Back to Task 1";paintClock()}
 function visualFor(item){
- const title=item[0],raw=item[2],rows=raw.split(/\\r?\\n/).map(x=>x.split("|").map(v=>v.trim())).filter(r=>r.length>1),colors=["#5367d8","#e28b55","#32a58d","#9b78d0","#c5a33e"],W=1000,H=520;
- const escSvg=v=>esc(String(v)).replace(/&amp;/g,"&amp;");
- const txt=(x,y,v,size=17,fill="#34445f",anchor="start",weight=400)=>'<text x="'+x+'" y="'+y+'" font-family="Arial,sans-serif" font-size="'+size+'" font-weight="'+weight+'" fill="'+fill+'" text-anchor="'+anchor+'">'+escSvg(v)+'</text>';
+ const title=item[0],raw=item[2],rows=raw.split(/\r?\n/).map(line=>line.split("|").map(v=>v.trim())).filter(row=>row.length>1),colors=["#4169d8","#e28b55","#29a38a","#9a76d0","#c2a13c"],W=1000,H=560;
+ const escSvg=v=>esc(String(v));
+ const txt=(x,y,v,size=16,fill="#34445f",anchor="start",weight=400)=>'<text x="'+x+'" y="'+y+'" font-family="Arial,sans-serif" font-size="'+size+'" font-weight="'+weight+'" fill="'+fill+'" text-anchor="'+anchor+'">'+escSvg(v)+'</text>';
+ const num=v=>Number(String(v).replace(/[^0-9.-]/g,""))||0;
+ const headers=rows[0]||[],data=rows.slice(1);
  let body="";
- if(/line graph/i.test(title)||/mixed/i.test(title)){
-   let labels=[],series=[];
-   if(rows.length>2){const headers=rows[0];labels=rows.slice(1).map(r=>r[0]);series=headers.slice(1).map((name,j)=>({name,values:rows.slice(1).map(r=>Number((r[j+1]||"").replace(/[^0-9.-]/g,""))||0)}));}
-   else if(rows.length===2){labels=rows[0].slice(1);series=[{name:rows[1][0],values:rows[1].slice(1).map(v=>Number(v.replace(/[^0-9.-]/g,""))||0)}];}
-   else {const nums=(raw.match(/\\d+(?:,\\d{3})*(?:\\.\\d+)?/g)||[]).map(v=>Number(v.replace(/,/g,"")));labels=["Earlier","Later"];series=[{name:"Value",values:nums.slice(0,2)}];}
-   const all=series.flatMap(x=>x.values),max=Math.max(1,...all),min=Math.min(0,...all),left=105,right=850,top=145,bottom=405;
-   body+='<path d="M'+left+' '+top+'V'+bottom+'H'+right+'" stroke="#9aa8bf" stroke-width="2" fill="none"/>';
-   for(let g=0;g<=4;g++){const y=bottom-(bottom-top)*g/4;body+='<path d="M'+left+' '+y+'H'+right+'" stroke="#e6ebf3" stroke-width="1"/>'+txt(left-14,y+5,Math.round(min+(max-min)*g/4),13,"#74829a","end");}
-   series.forEach((ser,j)=>{const pts=ser.values.map((v,i)=>{const x=left+(labels.length<=1?0:(right-left)*i/(labels.length-1)),y=bottom-(v-min)/(max-min||1)*(bottom-top);return [x,y,v]} );body+='<polyline points="'+pts.map(p=>p[0]+","+p[1]).join(" ")+'" fill="none" stroke="'+colors[j%colors.length]+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="'+colors[j%colors.length]+'"/>').join("");});
-   labels.forEach((v,i)=>{const x=left+(labels.length<=1?0:(right-left)*i/(labels.length-1));body+=txt(x,bottom+29,v,13,"#52617a","middle")});
-   series.forEach((ser,j)=>{const x=120+j*220;body+='<rect x="'+x+'" y="465" width="15" height="15" rx="3" fill="'+colors[j%colors.length]+'"/>'+txt(x+23,478,ser.name,14)});
- }else if(/bar chart/i.test(title)){
-   const headers=rows[0]||[],data=rows.slice(1),names=data.map(r=>r[0]),series=headers.slice(1).map((name,j)=>({name,values:data.map(r=>Number((r[j+1]||"").replace(/[^0-9.-]/g,""))||0)})),max=Math.max(1,...series.flatMap(x=>x.values)),left=180,top=135,rowH=Math.min(65,290/Math.max(1,names.length)),barW=620/Math.max(1,series.length);
-   names.forEach((name,i)=>{const y=top+i*rowH;body+=txt(155,y+20,name,15,"#43536e","end");series.forEach((ser,j)=>{const v=ser.values[i]||0,w=barW*v/max;body+='<rect x="'+(left+j*(barW+8))+'" y="'+(y+j*13)+'" width="'+w+'" height="12" rx="5" fill="'+colors[j%colors.length]+'"/>'+txt(left+j*(barW+8)+w+8,y+10+j*13,String(v),11)});});
-   series.forEach((ser,j)=>{const x=190+j*220;body+='<rect x="'+x+'" y="465" width="14" height="14" rx="3" fill="'+colors[j%colors.length]+'"/>'+txt(x+22,478,ser.name,14)});
+ if(/bar chart/i.test(title)||/line graph/i.test(title)||/mixed/i.test(title)){
+   const labels=data.map(r=>r[0]),series=headers.slice(1).map((name,j)=>({name,values:data.map(r=>num(r[j+1]||0))}));
+   const all=series.flatMap(s=>s.values),max=Math.max(1,...all)*1.15,left=115,right=920,top=145,bottom=430;
+   body+='<path d="M'+left+' '+top+'V'+bottom+'H'+right+'" fill="none" stroke="#71809a" stroke-width="2"/>';
+   for(let g=0;g<=5;g++){const val=max*g/5,y=bottom-(bottom-top)*g/5;body+='<path d="M'+left+' '+y+'H'+right+'" stroke="#e3e8f1" stroke-width="1"/>'+txt(left-15,y+5,Number(val.toFixed(1)),13,"#687790","end");}
+   if(/bar chart/i.test(title)){
+     const groupW=(right-left)/Math.max(1,labels.length),barW=Math.min(42,groupW/(series.length+1));
+     labels.forEach((label,i)=>{const gx=left+i*groupW+groupW/2;series.forEach((ser,j)=>{const v=ser.values[i]||0,h=(v/max)*(bottom-top),x=gx-(series.length*barW+(series.length-1)*5)/2+j*(barW+5),y=bottom-h;body+='<rect x="'+x+'" y="'+y+'" width="'+barW+'" height="'+h+'" rx="5" fill="'+colors[j%colors.length]+'"/>'+txt(x+barW/2,y-9,v,13,"#34445f","middle",700)});body+=txt(gx,bottom+28,label,14,"#52617a","middle");});
+   }else{
+     labels.forEach((label,i)=>{const gx=left+i*(right-left)/Math.max(1,labels.length-1);body+=txt(gx,bottom+28,label,13,"#52617a","middle")});
+     series.forEach((ser,j)=>{const pts=ser.values.map((v,i)=>[left+i*(right-left)/Math.max(1,labels.length-1),bottom-(v/max)*(bottom-top)]);body+='<polyline points="'+pts.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="'+colors[j%colors.length]+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="'+colors[j%colors.length]+'"/>'+txt(p[0],p[1]-13,ser.values[i],12,colors[j%colors.length],"middle",700)).join("");});
+   }
+   series.forEach((ser,j)=>{const x=150+j*230;body+='<rect x="'+x+'" y="500" width="17" height="17" rx="4" fill="'+colors[j%colors.length]+'"/>'+txt(x+25,514,ser.name,15)});
+   body+=txt((left+right)/2,550,"Age group / time period",14,"#65748d","middle");
  }else if(/pie chart/i.test(title)){
-   const headers=rows[0]||[],data=rows.slice(1),vals=headers.slice(1).map((h,j)=>({name:h,values:data.map(r=>Number((r[j+1]||"").replace(/[^0-9.-]/g,""))||0)})),palette=colors;
-   vals.forEach((set,k)=>{const cx=k===0?300:700,cy=275,r=140,sum=set.values.reduce((a,b)=>a+b,0)||1;let offset=0;set.values.forEach((v,i)=>{const circ=2*Math.PI*r,dash=v/sum*circ;body+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+palette[i%palette.length]+'" stroke-width="58" stroke-dasharray="'+dash+' '+(circ-dash)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 '+cx+' '+cy+')"/>';offset+=dash});body+=txt(cx,75,set.name,23,"#263754","middle",700);});
-   data.forEach((r,i)=>{const y=455+i*18;body+='<rect x="300" y="'+(y-12)+'" width="12" height="12" rx="2" fill="'+palette[i%palette.length]+'"/>'+txt(320,y,r[0]+": "+r.slice(1).join("% / ")+"%",12)});
+   const series=headers.slice(1).map((name,j)=>({name,values:data.map(r=>num(r[j+1]||0))}));
+   series.forEach((ser,k)=>{const cx=300+k*400,cy=290,r=132,sum=ser.values.reduce((a,b)=>a+b,0)||1;let offset=0;ser.values.forEach((v,i)=>{const circumference=2*Math.PI*r,dash=v/sum*circumference;body+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+colors[i%colors.length]+'" stroke-width="58" stroke-dasharray="'+dash+' '+(circumference-dash)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 '+cx+' '+cy+')"/>';offset+=dash});body+=txt(cx,100,ser.name,22,"#263754","middle",700)});
+   data.forEach((row,i)=>{const y=485+i*18;body+='<rect x="330" y="'+(y-12)+'" width="12" height="12" rx="2" fill="'+colors[i%colors.length]+'"/>'+txt(350,y,row[0]+": "+row.slice(1).join(" / "),12)});
  }else if(/table/i.test(title)){
-   const data=rows,cols=Math.max(1,...data.map(r=>r.length)),cw=850/cols,x0=75,y0=140,rh=Math.min(58,300/Math.max(1,data.length));
-   data.forEach((r,i)=>r.forEach((v,j)=>{const x=x0+j*cw,y=y0+i*rh;body+='<rect x="'+x+'" y="'+y+'" width="'+cw+'" height="'+rh+'" fill="'+(i===0?"#e8edfb":i%2?"#ffffff":"#f3f6fb")+'" stroke="#d9e1ed"/>'+txt(x+12,y+rh/2+6,v,15,i===0?"#263a60":"#485873","start",i===0?700:400)}));
+   const cols=Math.max(1,...rows.map(r=>r.length)),cw=850/cols,x0=75,y0=150,rh=Math.min(58,330/Math.max(1,rows.length));
+   rows.forEach((row,i)=>row.forEach((v,j)=>{const x=x0+j*cw,y=y0+i*rh;body+='<rect x="'+x+'" y="'+y+'" width="'+cw+'" height="'+rh+'" fill="'+(i===0?"#e7edfb":i%2?"#fff":"#f3f6fb")+'" stroke="#d5deeb"/>'+txt(x+12,y+rh/2+6,v,15,i===0?"#263a60":"#485873","start",i===0?700:400)}));
  }else if(/process/i.test(title)){
-   const stages=raw.split(";").map(x=>x.trim()).filter(Boolean),n=stages.length,gap=18,bw=Math.min(145,(900-gap*(n-1))/n),total=n*bw+(n-1)*gap,startX=(W-total)/2;
-   stages.forEach((v,i)=>{const x=startX+i*(bw+gap);body+='<rect x="'+x+'" y="195" width="'+bw+'" height="125" rx="16" fill="'+(i%2?"#edf1ff":"#e8f5f0")+'" stroke="#bdcbe0" stroke-width="2"/>'+txt(x+bw/2,242,"Stage "+(i+1),14,"#53617c","middle",700)+txt(x+bw/2,275,v,13,"#34445f","middle")+(i<n-1?'<path d="M'+(x+bw+2)+' 257h'+(gap-5)+'m-9 -7 9 7 -9 7" stroke="#7184a4" stroke-width="3" fill="none"/>':"")});
+   const stages=raw.split(";").map(x=>x.trim()).filter(Boolean),n=stages.length,gap=18,bw=Math.min(145,(900-gap*(n-1))/Math.max(1,n)),total=n*bw+(n-1)*gap,startX=(W-total)/2;
+   stages.forEach((v,i)=>{const x=startX+i*(bw+gap);body+='<rect x="'+x+'" y="205" width="'+bw+'" height="130" rx="16" fill="'+(i%2?"#edf1ff":"#e8f5f0")+'" stroke="#bdcbe0" stroke-width="2"/>'+txt(x+bw/2,255,"Stage "+(i+1),14,"#53617c","middle",700)+txt(x+bw/2,285,v,12,"#34445f","middle")+(i<n-1?'<path d="M'+(x+bw+2)+' 270h'+(gap-5)+'m-9 -7 9 7 -9 7" stroke="#7184a4" stroke-width="3" fill="none"/>':"")});
  }else if(/maps/i.test(title)){
-   const parts=raw.split(/2025:/i),before=(parts[0].replace(/1995:/i,"").trim()),after=(parts[1]||"").trim();
-   [["1995",before,80],["2025",after,530]].forEach(([label,desc,x])=>{body+=txt(x+185,120,label,22,"#34445f","middle",700)+'<rect x="'+x+'" y="145" width="370" height="290" rx="18" fill="#edf3e8" stroke="#b8c8b1" stroke-width="2"/>';const items=desc.split(";").map(v=>v.trim()).filter(Boolean);items.forEach((v,i)=>{const xx=x+18+(i%2)*170,yy=165+Math.floor(i/2)*82;body+='<rect x="'+xx+'" y="'+yy+'" width="155" height="65" rx="9" fill="'+(i%2?"#e4edff":"#fff")+'" stroke="#c3cfdf"/>'+txt(xx+77,yy+27,v.slice(0,23),12,"#40516b","middle")+txt(xx+77,yy+46,v.slice(23,43),10,"#697890","middle")})});
+   const parts=raw.split(/2025:/i),before=parts[0].replace(/1995:/i,"").trim(),after=(parts[1]||"").trim();
+   [["1995",before,75],["2025",after,525]].forEach(([label,desc,x])=>{body+=txt(x+190,120,label,22,"#34445f","middle",700)+'<rect x="'+x+'" y="145" width="380" height="330" rx="18" fill="#edf3e8" stroke="#b8c8b1" stroke-width="2"/>';const items=desc.split(";").map(v=>v.trim()).filter(Boolean);items.forEach((v,i)=>{const xx=x+18+(i%2)*174,yy=165+Math.floor(i/2)*88;body+='<rect x="'+xx+'" y="'+yy+'" width="158" height="68" rx="9" fill="'+(i%2?"#e4edff":"#fff")+'" stroke="#c3cfdf"/>'+txt(xx+79,yy+28,v.slice(0,22),12,"#40516b","middle")+txt(xx+79,yy+47,v.slice(22,42),10,"#697890","middle")})});
  }else{
-   const nums=(raw.match(/\\d+(?:,\\d{3})*(?:\\.\\d+)?/g)||[]);body+=txt(80,140,"Key figures",20,"#34445f","start",700)+nums.slice(0,10).map((v,i)=>txt(100+(i%2)*420,190+Math.floor(i/2)*55,v,19,colors[i%colors.length])).join("");
+   body+=txt(100,180,"Task 1 visual",24,"#34445f","start",700)+txt(100,220,raw.slice(0,100),16);
  }
- const base='<rect width="1000" height="520" rx="24" fill="#fbfcff"/>'+txt(48,54,title+" · IELTS Academic Task 1",25,"#233454","start",700)+txt(48,84,"Visual data display · Values match the question data",14,"#71809a");
- const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'">'+base+body+'</svg>';
- return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+ const base='<rect width="1000" height="560" rx="24" fill="#fbfcff"/>'+txt(48,54,title+" · IELTS Academic Task 1",25,"#233454","start",700)+txt(48,84,"Graphical representation of the question data",14,"#71809a");
+ return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'">'+base+body+'</svg>');
 }
 
 function paintClock(){const left=phase===1?Math.max(0,seconds-2400):Math.max(0,seconds);$("wwClock").textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");$("wwClock").classList.toggle("warning",left<300);$("wwProgress").style.width=((3600-seconds)/36)+"%"}
