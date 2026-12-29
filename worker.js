@@ -88,7 +88,7 @@ export default {
             const decodedAudio = audio.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
             const link = get("link") || (item.match(/<guid[^>]*>(https?:[^<]+)<\/guid>/i)||[, ""])[1];
             return { id: feed.show + "-" + i + "-" + get("guid").slice(-20), title: get("title"), description: get("description").slice(0,420), audio: decodedAudio, audioCandidates: audioCandidates.map(x => x.url.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">")), link, show: feed.show, level: feed.level, topic: feed.topic, levelNote: feed.level === "C2" ? "Advanced authentic listening; estimated C1-C2, not an official CEFR rating." : "Estimated by Mentivo; not an official CEFR rating." };
-          }).filter(x => x.title && x.audio).slice(0, 100);
+          }).filter(x => x.title && x.audio).slice(feed.level === "B1" ? 2 : 0, 100);
         } catch { return []; }
       }));
       const episodes = results.flat().slice(0, 700);
