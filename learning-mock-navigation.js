@@ -8,7 +8,7 @@ addBack(runner,"Back to mock tests",()=>{if(runner)runner.hidden=true;if(hub)hub
 addBack(result,"Back to mock tests",()=>{if(result)result.hidden=true;if(hub)hub.hidden=false;activate("mocks")});
 }else{
 const runner=root.querySelector("#spMockRunner"),result=root.querySelector("#spMockResult"),hub=root.querySelector("#spMockLibrary");
-addBack(runner,"Back to mock tests",()=>{const exit=root.querySelector("#spMockExit");if(exit)exit.click();else{runner.hidden=true;if(hub)hub.hidden=false}});
-addBack(result,"Back to mock tests",()=>{const again=root.querySelector("#spMockAgain");if(again)again.click();else{result.hidden=true;if(hub)hub.hidden=false}});
+addBack(runner,"Back to mock tests",()=>{const exit=root.querySelector("#spMockExit");if(exit)exit.click();runner.hidden=true;const academy=root.querySelector("#spMockHub");if(academy)academy.hidden=true;if(hub)hub.hidden=false;activate("mocks")});
+addBack(result,"Back to mock tests",()=>{const again=root.querySelector("#spMockAgain");if(again)again.click();result.hidden=true;const academy=root.querySelector("#spMockHub");if(academy)academy.hidden=true;if(hub)hub.hidden=false;activate("mocks")});
 }
 const tabs=switcher.querySelectorAll("[data-lm-tab]");function activate(which){const isLessons=which==="lessons";lessons.hidden=!isLessons;mocks.hidden=isLessons;tabs.forEach(t=>{const on=t.dataset.lmTab===which;t.classList.toggle("is-active",on);t.setAttribute("aria-selected",String(on))});try{sessionStorage.setItem("mentivo_"+c.id+"_active_tab",which)}catch(e){}}tabs.forEach(t=>t.addEventListener("click",()=>activate(t.dataset.lmTab)));activate("lessons");});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();
