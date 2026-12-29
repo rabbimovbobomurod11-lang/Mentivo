@@ -6,3 +6,15 @@
 .sp-session-meta #spClock{font-size:1rem;color:#c52d3c;background:#fff2f2;border:1px solid #f1c6cc}
 .sp-session-meta #spClock.sp-clock-warning{background:#c52d3c;color:#fff;animation:spTimerPulse 1s infinite}
 @keyframes spTimerPulse{50%{opacity:.65}}
+
+/* Consistent, touch-friendly back navigation on every course and exam screen */
+.mentivo-back,.lm-back{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:44px!important;width:auto!important;margin:0 0 14px!important;padding:10px 16px!important;border:1px solid #d8d3f2!important;border-radius:12px!important;background:#fff!important;color:#5142a5!important;font-weight:850!important;text-align:center!important;box-shadow:0 4px 12px rgba(48,38,107,.07)!important;transition:transform .18s,border-color .18s,background .18s!important;touch-action:manipulation}
+.mentivo-back:hover,.lm-back:hover{background:#f2efff!important;color:#44358f!important;border-color:#9d8de9!important;transform:translateX(-2px)}
+.mentivo-back:focus-visible,.lm-back:focus-visible{outline:3px solid #bcb0ff!important;outline-offset:3px}
+@media(max-width:600px){.mentivo-back,.lm-back{min-height:48px!important;padding:12px 16px!important;font-size:.92rem!important;max-width:100%;white-space:normal}.lm-switcher{scroll-margin-top:12px}.lm-panel{width:100%;min-width:0}}
+
+/* Writing mock CTA: preserve white text and gradient in every interaction state */
+#writing .ww-card button,#writing .ww-card button:hover,#writing .ww-card button:focus,#writing .ww-card button:focus-visible,#writing .ww-card button:active,#writing .ww-submit,#writing .ww-submit:hover,#writing .ww-submit:focus,#writing .ww-submit:active{
+ background:linear-gradient(110deg,#5c49d1,#8169e9)!important;color:#fff!important;border:0!important;-webkit-text-fill-color:#fff!important;filter:none!important;opacity:1!important
+}
+#writing .ww-card button:hover,#writing .ww-submit:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(92,73,209,.28)!important}
