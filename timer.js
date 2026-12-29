@@ -19,6 +19,11 @@
   chip.id = "chip"; chip.hidden = true;
   document.body.append(tm, chip);
 
+  const el = id => document.getElementById(id);
+  const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch (e) { return fallback; } };
+  const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} };
+  const today = () => new Date().toLocaleDateString("en-CA");
+
   let state = load("timer", null);
   const [hw, mw] = tm.querySelectorAll(".wheel");
   const plan = (work, rest, n) => Array.from({ length: n * 2 - 1 }, (_, i) => i % 2 ? [rest * 60, false] : [work * 60, true]);
@@ -80,21 +85,32 @@
   chip.onclick = open;
 
   function patch() {
-    const log = load("study", {}), card = el("stats").firstElementChild;
-    const total = Object.values(log).reduce((a, b) => a + b, 0), day = log[today()] || 0;
+    const log = load("study", {});
+    const stats = el("stats");
+    const card = stats && stats.firstElementChild;
+    const total = Object.values(log).reduce((a, b) => a + (Number(b) || 0), 0);
+    const day = Number(log[today()] || 0);
     if (card) {
-      card.querySelector(".big").textContent = (total / 3600).toFixed(1) + " h";
-      card.querySelector(".bar i").style.width = Math.min(100, total / 360) + "%";
+      const big = card.querySelector(".big");
+      const bar = card.querySelector(".bar i");
+      if (big) big.textContent = (total / 3600).toFixed(1) + " h";
+      if (bar) bar.style.width = Math.min(100, total / 360) + "%";
       card.style.cursor = "pointer";
       card.onclick = open;
     }
     const goal = el("goal");
-    goal.querySelector(".bar i").style.width = Math.min(100, day / 72) + "%";
-    goal.querySelector("p:last-child").textContent = (day / 3600).toFixed(1) + " / 2 h";
+    if (goal) {
+      const bar = goal.querySelector(".bar i");
+      const label = goal.querySelector("p:last-child");
+      if (bar) bar.style.width = Math.min(100, day / 72) + "%";
+      if (label) label.textContent = (day / 3600).toFixed(1) + " / 2 h";
+    }
   }
   const original = window.dashboard;
-  window.dashboard = () => { original(); patch(); };
+  if (typeof original === "function") {
+    window.dashboard = () => { original(); patch(); };
+  }
   patch(); draw();
   setInterval(tick, 1000);
-  setInterval(() => { if (!el("home").hidden) window.dashboard(); }, 60000);
+  setInterval(() => { const home = el("home"); if (home && !home.hidden) { if (typeof window.dashboard === "function") window.dashboard(); else patch(); } }, 60000);
 })();
