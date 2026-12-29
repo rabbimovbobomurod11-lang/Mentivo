@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mentivo</title>
 <link rel="icon" type="image/png" href="mentivo-logo.png">
+<link rel="stylesheet" href="speaking.css">
 <style>
 :root{color-scheme:light;--bg:#f5f6fc;--panel:#fff;--ink:#17182f;--muted:#777b96;--line:#e8e9f2;--purple:#6548f5;--green:#d9fbe7;--red:#ffe1e1;--shadow:0 12px 35px rgba(31,28,74,.07)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer;transition:.18s}button:focus-visible,input:focus-visible{outline:3px solid #b9adff;outline-offset:2px}[hidden]{display:none!important}
@@ -231,7 +232,18 @@ main{margin:0;padding:14px 13px calc(92px + env(safe-area-inset-bottom))}.top{ga
     <div class="wc-editor-meta"><p id="wordCount">So‘zlar: 0</p><span id="essayStatus" aria-live="polite"></span><button class="btn" id="saveEssay">Saqlash</button></div>
   </section>
 </div>
-<div id="speaking" hidden><h2>🎙️ IELTS Speaking Practice</h2><section><b>Part 1 · Daily routine</b><p>1. What time of day do you usually feel most productive?</p><p>2. Do you prefer studying alone or with other people?</p><p>3. How do you usually relax after a busy day?</p></section><section><b>Part 2 · Cue card</b><p>Describe a skill you would like to learn in the future.</p><p>You should say what the skill is, why you want to learn it, how you would learn it, and explain how it might help you.</p><p>Preparation: 1 minute · Speaking: 1–2 minutes</p></section><section><b>Part 3 · Discussion</b><p>1. Why do people need to keep learning throughout their lives?</p><p>2. Should schools focus more on practical skills?</p><p>3. How has technology changed the way people learn?</p></section></div>
+<div id="speaking" hidden class="speaking-studio">
+ <div class="sp-hero"><div><span class="sp-eyebrow">MENTIVO · IELTS SPEAKING STUDIO</span><h2>🎙️ Voice AI Examiner</h2><p>Practise IELTS Speaking with your interactive voice examiner.</p></div><span class="sp-live-pill"><i></i> VOICE MODE</span></div>
+ <section class="sp-setup" id="spSetup"><div class="sp-setup-copy"><span class="sp-eyebrow">YOUR PRACTICE SESSION</span><h3>Choose a speaking part</h3><p>Pick a section and start your mock interview.</p></div>
+ <div class="sp-part-grid"><button type="button" class="sp-part selected" data-sp-part="1"><span>01</span><b>Part 1</b><small>Introduction & interview</small><em>4–5 minutes</em></button><button type="button" class="sp-part" data-sp-part="2"><span>02</span><b>Part 2</b><small>Individual long turn</small><em>3–4 minutes</em></button><button type="button" class="sp-part" data-sp-part="3"><span>03</span><b>Part 3</b><small>Two-way discussion</small><em>4–5 minutes</em></button></div>
+ <div class="sp-setup-bottom"><label class="sp-voice-choice">Examiner accent<select id="spVoiceAccent"><option value="en-GB">British English</option><option value="en-US">American English</option></select></label><button type="button" class="btn" id="spStart">Start speaking test →</button></div><p class="sp-browser-note" id="spBrowserNote">Microphone access is requested only when you start recording. For best results, use a supported browser and allow microphone permission.</p></section>
+ <section class="sp-session" id="spSession" hidden><div class="sp-session-top"><div><span class="sp-eyebrow" id="spPartLabel">PART 1 · INTRODUCTION</span><h3 id="spSessionTitle">Let's begin.</h3></div><div class="sp-session-meta"><span id="spTurn">Question 1</span><span id="spClock">00:00</span></div></div>
+ <div class="sp-examiner"><div class="sp-avatar">✦</div><div class="sp-examiner-body"><span>MENTIVO EXAMINER</span><p id="spQuestion" aria-live="polite"></p><button type="button" class="sp-replay" id="spReplay">▶ Replay question</button></div></div>
+ <div class="sp-recorder" id="spRecorder"><div class="sp-recorder-status"><span class="sp-record-dot" id="spRecordDot"></span><b id="spStatus">Ready when you are</b><span id="spMicSupport"></span></div><div class="sp-wave" id="spWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <button type="button" class="sp-mic" id="spMic"><span>🎙️</span><b>Start recording</b></button><p class="sp-recorder-hint">Tap to start speaking, then tap again to stop.</p><label class="sp-answer-label" for="spAnswer">Or type your answer</label><textarea id="spAnswer" rows="3" placeholder="Type your answer here if speech recognition is unavailable..."></textarea>
+ <div class="sp-recorder-actions"><button type="button" class="outline-btn" id="spSendText">Send answer</button><button type="button" class="outline-btn" id="spFinish">Finish & get feedback</button><button type="button" class="sp-end" id="spExit">End session</button></div></div>
+ <div class="sp-conversation"><div class="sp-conversation-head"><b>Session transcript</b><span id="spTranscriptCount">0 answers</span></div><div id="spTranscript" class="sp-transcript" aria-live="polite"><p class="sp-empty">Your answers will appear here as you speak.</p></div></div>
+ <div class="sp-feedback" id="spFeedback" hidden><span class="sp-eyebrow">EXAMINER FEEDBACK</span><h3>Your speaking review</h3><div class="sp-feedback-body" id="spFeedbackBody"></div><button type="button" class="btn" id="spNewTest">Start another test</button></div></section></div>
 <div id="tutor" hidden class="mentivo-ai-page">
  <section class="mai-topbar"><div class="mai-brand"><div class="mai-logo">M</div><div><span>MENTIVO</span><h2>AI Learning Assistant</h2></div></div><div class="mai-top-actions"><span class="mai-status"><i></i> AI workspace</span><button type="button" id="tutorClear" class="mai-newchat">＋ New chat</button></div></section>
  <div class="mai-workspace">
@@ -1001,5 +1013,6 @@ wcSetFilter("all");
  load();
 })();
 </script>
+<script src="speaking.js"></script>
 </body>
 </html>
