@@ -207,10 +207,10 @@ main{margin:0;padding:14px 13px calc(92px + env(safe-area-inset-bottom))}.top{ga
   <section class="wc-progress"><div class="wc-progress-top"><b>Kurs progressi</b><strong id="wcProgressText">0 / 14 dars</strong></div><div class="wc-track"><i id="wcProgressBar"></i></div><small id="wcProgressHint">Istalgan Task 1, Task 2 yoki Writing Skills darsidan boshlashingiz mumkin.</small></section>
   <div class="wc-filter-heading"><div><span class="eyebrow">CHOOSE YOUR PATH</span><h3>Qaysi Writing bo‘limidan boshlaymiz?</h3><p>Bo‘limni tanlang — tegishli darslar darhol pastda ochiladi.</p></div><span class="wc-filter-count" id="wcFilterCount">14 ta dars</span></div>
   <div class="wc-tabs" role="group" aria-label="Kurs bo‘limlari">
-    <button type="button" onclick="wcSetFilter('all');" class="wc-tab active" data-wfilter="all" aria-pressed="true"><span class="wc-tab-icon">✦</span><span class="wc-tab-copy"><b>Barchasi</b><small>14 ta dars</small></span><span class="wc-tab-arrow">↗</span></button>
-    <button type="button" onclick="wcSetFilter('task1');" class="wc-tab" data-wfilter="task1" aria-pressed="false"><span class="wc-tab-icon">📊</span><span class="wc-tab-copy"><b>Academic Task 1</b><small>5 ta dars · Charts & diagrams</small></span><span class="wc-tab-arrow">↗</span></button>
-    <button type="button" onclick="wcSetFilter('task2');" class="wc-tab" data-wfilter="task2" aria-pressed="false"><span class="wc-tab-icon">✍️</span><span class="wc-tab-copy"><b>Academic Task 2</b><small>6 ta dars · Essays</small></span><span class="wc-tab-arrow">↗</span></button>
-    <button type="button" onclick="wcSetFilter('skills');" class="wc-tab" data-wfilter="skills" aria-pressed="false"><span class="wc-tab-icon">⚡</span><span class="wc-tab-copy"><b>Writing Skills</b><small>3 ta dars · Core techniques</small></span><span class="wc-tab-arrow">↗</span></button>
+    <button type="button" onclick="window.mentivoApplyWritingFilter('all');" class="wc-tab active" data-wfilter="all" aria-pressed="true"><span class="wc-tab-icon">✦</span><span class="wc-tab-copy"><b>Barchasi</b><small>14 ta dars</small></span><span class="wc-tab-arrow">↗</span></button>
+    <button type="button" onclick="window.mentivoApplyWritingFilter('task1');" class="wc-tab" data-wfilter="task1" aria-pressed="false"><span class="wc-tab-icon">📊</span><span class="wc-tab-copy"><b>Academic Task 1</b><small>5 ta dars · Charts & diagrams</small></span><span class="wc-tab-arrow">↗</span></button>
+    <button type="button" onclick="window.mentivoApplyWritingFilter('task2');" class="wc-tab" data-wfilter="task2" aria-pressed="false"><span class="wc-tab-icon">✍️</span><span class="wc-tab-copy"><b>Academic Task 2</b><small>6 ta dars · Essays</small></span><span class="wc-tab-arrow">↗</span></button>
+    <button type="button" onclick="window.mentivoApplyWritingFilter('skills');" class="wc-tab" data-wfilter="skills" aria-pressed="false"><span class="wc-tab-icon">⚡</span><span class="wc-tab-copy"><b>Writing Skills</b><small>3 ta dars · Core techniques</small></span><span class="wc-tab-arrow">↗</span></button>
   </div>
   <section class="wc-free-hub"><div class="wc-free-hub-head"><div><span class="eyebrow">FREE STUDY LIBRARY</span><h3>Tekin IELTS Writing resurslari</h3><p>Rasmiy qo‘llanmalar, video darslar, mashqlar va namunaviy javoblar.</p></div><span class="wc-free-pill">Bepul manbalar</span></div><div class="wc-free-grid">
     <a href="https://ielts.org/take-a-test/preparation-resources/writing-test-resources/" target="_blank" rel="noopener noreferrer"><b>IELTS.org · Official</b><small>Band descriptors, examiner videos, assessment criteria</small></a>
@@ -678,6 +678,10 @@ function wcSetFilter(filter){
  if(count) wcRenderDetail();
  else el("wcLessonDetail").textContent="Bu bo‘limda hozircha dars yo‘q.";
 }
+window.mentivoApplyWritingFilter = function(filter){
+  try { wcSetFilter(filter); }
+  catch(error) { console.error("Mentivo Writing filter error:", error); }
+};
 /* Reliable filter activation: direct handlers plus capture delegation. */
 document.querySelectorAll(".wc-tab[data-wfilter]").forEach(button=>{
  button.type="button";
