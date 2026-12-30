@@ -388,7 +388,7 @@ quiz("vocab", [
 
 // Obsolete Listening mock initializer removed. Listening materials will be added later from approved source content.
 
-const pages = ["home", "ielts", "ieltsMock", "sat", "satMath", "satEnglish", "satVocab", "satMock", "vocab", "listening", "reading", "writing", "speaking", "profile", "tutor", "results"];
+const pages = ["home", "ielts", "ieltsMock", "sat", "satMath", "satEnglish", "satVocab", "satMock", "vocab", "translator", "listening", "reading", "writing", "speaking", "profile", "tutor", "results"];
 function open_(page) {
   pages.forEach(id => el(id).hidden = id !== page);
   if(page === "writing" && typeof wcRenderList === "function" && typeof wcRenderDetail === "function") { wcRenderList(); wcRenderDetail(); }
