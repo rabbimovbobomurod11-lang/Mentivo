@@ -1016,10 +1016,10 @@ wcSetFilter("all");
   button.disabled=true;status.textContent="Tarjima qilinmoqda…";output.style.display="none";output.textContent="";
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
   try{
-   const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Translate the following text into "+target.value+". Preserve the meaning and tone. Return only the translation:\\n"+value,subject:"Mentivo Translator",history:[]}),signal:controller.signal});
+   const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"translate",text:value,context:"Translate into "+target.value+". Preserve meaning, tone and context.",subject:"Mentivo Translator"}),signal:controller.signal});
    let data={};try{data=await response.json()}catch(_){}
    if(!response.ok)throw new Error(data.error||("Server error "+response.status));
-   const translated=String(data.reply||data.answer||data.message||"").trim();if(!translated)throw new Error("Translator bo‘sh javob qaytardi.");
+   const translated=String(data.translation||data.reply||data.answer||data.message||"").trim();if(!translated)throw new Error("Translator bo‘sh javob qaytardi.");
    output.textContent=translated;output.style.display="block";status.textContent="✓ Translation complete";
   }catch(error){status.textContent=error.name==="AbortError"?"So‘rov vaqti tugadi. Qayta urinib ko‘ring.":"Tarjima xatosi: "+(error.message||"Ulanish muammosi");}
   finally{clearTimeout(timer);button.disabled=false;}
