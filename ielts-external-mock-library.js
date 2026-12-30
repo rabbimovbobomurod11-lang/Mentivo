@@ -1,6 +1,6 @@
 (()=>{"use strict";
 const reading=document.getElementById("reading"),listening=document.getElementById("listening");
-if(!reading||!listening||document.getElementById("mentivoExternalMockLibrary"))return;
+if(!reading||!listening||document.querySelector("[id^=mentivoExternalMockLibrary-]"))return;
 const papers={
 reading:[
 ["Reading Mock 01","The wandering pole","https://www.faustacademy.com/pruefungsmaterial/ielts-academic-reading-01"],
@@ -39,7 +39,7 @@ style.textContent=`
 `;
 document.head.append(style);
 function build(skill){
-const data=papers[skill],section=document.createElement("section");section.id="mentivoExternalMockLibrary";section.dataset.skill=skill;
+const data=papers[skill],section=document.createElement("section");section.id="mentivoExternalMockLibrary-"+skill;section.dataset.skill=skill;
 const isRead=skill==="reading";
 section.innerHTML='<div class="eml-head"><div><span class="eml-eyebrow">EXTERNAL PRACTICE PAPERS · ACADEMIC</span><h3>'+(isRead?'Reading':'Listening')+' Full Mock Library</h3><p>'+(isRead?'Seven complete 3-passage / 40-question practice papers.':'Seven complete 4-part / 40-question practice papers with audio.')+' Material opens at its original provider; Mentivo does not copy or host the papers.</p></div><span class="eml-count">7 FULL PAPERS</span></div><div class="eml-grid"></div><div class="eml-foot">Independent practice material by Faust Academy. PDFs are free; answer keys may require payment or an account. Not official IELTS material. External provider terms apply.</div>';
 const grid=section.querySelector(".eml-grid");
