@@ -22,20 +22,20 @@ listening:[
 ]};
 const extras={reading:[["Official sample test","British Council · full 3-passage sample","https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading"],["Official task bank","British Council · 10+ question formats","https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading"],["IELTS Ready library","40+ tests · access may require booking","https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic"]],listening:[["Official sample test","British Council · full 4-part sample","https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/listening"],["Official task bank","British Council · audio task samples","https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/listening"],["IELTS Ready library","40+ tests · access may require booking","https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic"]]};\nconst style=document.createElement("style");
 style.textContent=`
-#mentivoExternalMockLibrary{margin:20px 0 26px;padding:22px;border:1px solid #e5e8f2;border-radius:20px;background:linear-gradient(135deg,#fff,#f7f8ff);box-shadow:0 10px 28px #20264b0a;color:#1b2340}
-#mentivoExternalMockLibrary *{box-sizing:border-box}
-#mentivoExternalMockLibrary .eml-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
-#mentivoExternalMockLibrary .eml-eyebrow{font-size:10px;font-weight:900;letter-spacing:.16em;color:#6960c8}
-#mentivoExternalMockLibrary h3{font-size:21px;margin:5px 0;color:#1c2541}
-#mentivoExternalMockLibrary p{font-size:13px;color:#69738a;line-height:1.6;margin:6px 0 14px}
-#mentivoExternalMockLibrary .eml-count{border-radius:999px;background:#eeefff;color:#554cba;padding:7px 11px;font-size:11px;font-weight:850;white-space:nowrap}
-#mentivoExternalMockLibrary .eml-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-#mentivoExternalMockLibrary a{display:flex;flex-direction:column;gap:5px;min-height:82px;padding:13px 14px;border:1px solid #e8eaf3;border-radius:13px;background:#fff;color:#202945;text-decoration:none;transition:.18s}
-#mentivoExternalMockLibrary a:hover{border-color:#aaa4f2;transform:translateY(-2px);box-shadow:0 8px 20px #554cba12}
-#mentivoExternalMockLibrary a b{font-size:12px;color:#6159bf}
-#mentivoExternalMockLibrary a span{font-size:13px;font-weight:750;line-height:1.4}
-#mentivoExternalMockLibrary a small{font-size:11px;color:#7b8498;margin-top:auto}
-#mentivoExternalMockLibrary .eml-foot{margin-top:13px;padding-top:11px;border-top:1px solid #e9ebf3;font-size:11px;color:#7b8498}
+[id^="mentivoExternalMockLibrary-"]{margin:20px 0 26px;padding:22px;border:1px solid #e5e8f2;border-radius:20px;background:linear-gradient(135deg,#fff,#f7f8ff);box-shadow:0 10px 28px #20264b0a;color:#1b2340}
+[id^="mentivoExternalMockLibrary-"] *{box-sizing:border-box}
+[id^="mentivoExternalMockLibrary-"] .eml-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+[id^="mentivoExternalMockLibrary-"] .eml-eyebrow{font-size:10px;font-weight:900;letter-spacing:.16em;color:#6960c8}
+[id^="mentivoExternalMockLibrary-"] h3{font-size:21px;margin:5px 0;color:#1c2541}
+[id^="mentivoExternalMockLibrary-"] p{font-size:13px;color:#69738a;line-height:1.6;margin:6px 0 14px}
+[id^="mentivoExternalMockLibrary-"] .eml-count{border-radius:999px;background:#eeefff;color:#554cba;padding:7px 11px;font-size:11px;font-weight:850;white-space:nowrap}
+[id^="mentivoExternalMockLibrary-"] .eml-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+[id^="mentivoExternalMockLibrary-"] a{display:flex;flex-direction:column;gap:5px;min-height:82px;padding:13px 14px;border:1px solid #e8eaf3;border-radius:13px;background:#fff;color:#202945;text-decoration:none;transition:.18s}
+[id^="mentivoExternalMockLibrary-"] a:hover{border-color:#aaa4f2;transform:translateY(-2px);box-shadow:0 8px 20px #554cba12}
+[id^="mentivoExternalMockLibrary-"] a b{font-size:12px;color:#6159bf}
+[id^="mentivoExternalMockLibrary-"] a span{font-size:13px;font-weight:750;line-height:1.4}
+[id^="mentivoExternalMockLibrary-"] a small{font-size:11px;color:#7b8498;margin-top:auto}
+[id^="mentivoExternalMockLibrary-"] .eml-foot{margin-top:13px;padding-top:11px;border-top:1px solid #e9ebf3;font-size:11px;color:#7b8498}
 `;
 document.head.append(style);
 function build(skill){
