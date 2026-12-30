@@ -479,7 +479,8 @@ function dashboard() {
     ? history.slice(-3).reverse().map(h => "<p>✅ Listening mock: " + Number(h.n) + "/40<br><small>" + day(new Date(h.t)) + "</small></p>").join("")
     : "<p>Hali natija yo‘q.</p>");
 }
-el("check").addEventListener("click", () => {
+const checkButton = el("check");
+if (checkButton) checkButton.addEventListener("click", () => {
   const h = load("history", []);
   const score = parseInt(el("band").textContent, 10) || 0;
   h.push({ n: score, t: Date.now() });
