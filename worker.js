@@ -1,5 +1,6 @@
 const ALLOWED_ORIGINS = new Set([
   "https://rabbimovbobomurod11-lang.github.io",
+  "https://4c6a4930-rapid-recipe-e9bf.rabbimovbobomurod11.workers.dev",
   "http://localhost:8787",
   "http://127.0.0.1:8787"
 ]);
