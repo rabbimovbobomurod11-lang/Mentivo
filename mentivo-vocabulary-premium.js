@@ -47,3 +47,5 @@ $('vs-remind').onclick=async()=>{state.reminder=!state.reminder;if(state.reminde
 let lastNotice='';setInterval(()=>{if(!state.reminder)return;const now=new Date();const date=now.toLocaleDateString();if(now.toTimeString().slice(0,5)===state.time&&lastNotice!==date){lastNotice=date;$('vs-reminder-status').textContent='⏰ Time for your '+state.goal+' words today!';if('Notification'in window&&Notification.permission==='granted')new Notification('Mentivo daily vocabulary',{body:'Your '+state.goal+' words are ready. Open Mentivo to start.'})}},15000);
 if(!bank.length){$('vs-stage').innerHTML='<p>Vocabulary data is unavailable. Please refresh the page.</p>'}else draw();
 })();
+/* Mentivo Vocabulary Studio loader — preserves legacy fallback if the new module fails. */
+(()=>{const root=document.getElementById('vocab');if(!root||root.dataset.vocabStudioLoader==='v1')return;root.dataset.vocabStudioLoader='v1';const s=document.createElement('script');s.src='mentivo-vocabulary-studio.js?v=20270101-v1';s.onerror=()=>{console.error('Mentivo Vocabulary Studio failed to load; legacy vocabulary remains available.');};document.body.appendChild(s);})();
