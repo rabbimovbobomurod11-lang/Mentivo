@@ -20,6 +20,7 @@
       ["abstain","o‘zini tiyib turmoq","Several members abstained from voting."],["capricious","injiq, beqaror","The weather was capricious."],["ephemeral","qisqa muddatli","Fame can be ephemeral."],["equivocal","ikki ma’noli, noaniq","His response was equivocal."],["fastidious","o‘ta talabchan, sinchkov","She is fastidious about detail."],["idiosyncrasy","o‘ziga xos odat yoki xususiyat","That habit is one of his idiosyncrasies."],["intransigent","murosasiz","Negotiations stalled because of an intransigent position."],[" juxtapose","yonma-yon qo‘ymoq, qiyoslamoq","The author juxtaposes two contrasting ideas."],[" obfuscate","chalkashtirmoq, noaniqlashtirmoq","Technical language can obfuscate a simple point."],["ostensible","tashqi ko‘rinishda, go‘yoki","The ostensible reason was budgetary."],["perfunctory","yuzaki, shunchaki bajarilgan","He offered a perfunctory apology."],[" ubiquitous","hamma joyda uchraydigan","Smartphones are ubiquitous."]
     ]
   };
+  window.MENTIVO_CEFR_BANK = BANK;
   const clean = s => String(s).replace(/^\s+|\s+$/g,"");
   const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const root = document.getElementById("vocab");
