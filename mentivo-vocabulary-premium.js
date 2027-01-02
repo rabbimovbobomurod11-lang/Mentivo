@@ -48,4 +48,4 @@ let lastNotice='';setInterval(()=>{if(!state.reminder)return;const now=new Date(
 if(!bank.length){$('vs-stage').innerHTML='<p>Vocabulary data is unavailable. Please refresh the page.</p>'}else draw();
 })();
 /* Mentivo Vocabulary Studio loader — preserves legacy fallback if the new module fails. */
-(()=>{const root=document.getElementById('vocab');if(!root||root.dataset.vocabStudioLoader==='v1')return;root.dataset.vocabStudioLoader='v1';const s=document.createElement('script');s.src='mentivo-vocabulary-studio.js?v=20270102-fix3';s.onerror=()=>{console.error('Mentivo Vocabulary Studio failed to load; legacy vocabulary remains available.');};document.body.appendChild(s);})();
+(()=>{const root=document.getElementById('vocab');if(!root||root.dataset.vocabStudioLoader==='v1')return;root.dataset.vocabStudioLoader='v1';const s=document.createElement('script');s.src='mentivo-vocabulary-studio.js?v=20270102-fix4';s.onerror=()=>{console.error('Mentivo Vocabulary Studio failed to load; legacy vocabulary remains available.');};document.body.appendChild(s);})();
